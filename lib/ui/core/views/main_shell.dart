@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/ui/features/settings/view_models/settings_view_model.dart';
 
 /// iOS-styled translucent glass bottom tab bar adaptive to ThemeMode
@@ -10,50 +11,52 @@ class MainShell extends StatelessWidget {
 
   final Widget child;
 
-  static const _tabs = [
-    _TabItem(
-      path: '/home',
-      icon: Icons.sunny_snowing,
-      activeIcon: Icons.sunny,
-      label: 'Погода',
-    ),
-    _TabItem(
-      path: '/forecast',
-      icon: Icons.calendar_view_week,
-      activeIcon: Icons.calendar_month,
-      label: 'Прогноз',
-    ),
-    _TabItem(
-      path: '/outfit',
-      icon: Icons.checkroom_outlined,
-      activeIcon: Icons.checkroom,
-      label: 'Гардероб',
-    ),
-    _TabItem(
-      path: '/map',
-      icon: Icons.map_outlined,
-      activeIcon: Icons.map,
-      label: 'Карта',
-    ),
-    _TabItem(
-      path: '/favorites',
-      icon: Icons.menu,
-      activeIcon: Icons.menu_open,
-      label: 'Города',
-    ),
-    _TabItem(
-      path: '/settings',
-      icon: Icons.settings_outlined,
-      activeIcon: Icons.settings,
-      label: 'Опции',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final location = GoRouterState.of(context).matchedLocation;
-    final currentIndex = _tabs.indexWhere((t) => location.startsWith(t.path));
+    final l10n = AppLocalizations.of(context);
     final settings = context.watch<SettingsViewModel>();
+
+    final tabs = [
+      _TabItem(
+        path: '/home',
+        icon: Icons.sunny_snowing,
+        activeIcon: Icons.sunny,
+        label: l10n?.tabWeather ?? 'Погода',
+      ),
+      _TabItem(
+        path: '/forecast',
+        icon: Icons.calendar_view_week,
+        activeIcon: Icons.calendar_month,
+        label: l10n?.tabForecast ?? 'Прогноз',
+      ),
+      _TabItem(
+        path: '/outfit',
+        icon: Icons.checkroom_outlined,
+        activeIcon: Icons.checkroom,
+        label: l10n?.tabOutfit ?? 'Гардероб',
+      ),
+      _TabItem(
+        path: '/map',
+        icon: Icons.map_outlined,
+        activeIcon: Icons.map,
+        label: l10n?.tabMap ?? 'Карта',
+      ),
+      _TabItem(
+        path: '/favorites',
+        icon: Icons.menu,
+        activeIcon: Icons.menu_open,
+        label: l10n?.tabCities ?? 'Города',
+      ),
+      _TabItem(
+        path: '/settings',
+        icon: Icons.settings_outlined,
+        activeIcon: Icons.settings,
+        label: l10n?.tabSettings ?? 'Опции',
+      ),
+    ];
+
+    final currentIndex = tabs.indexWhere((t) => location.startsWith(t.path));
 
     final isDark = settings.themeMode == ThemeMode.dark ||
         (settings.themeMode == ThemeMode.system &&
@@ -95,7 +98,7 @@ class MainShell extends StatelessWidget {
                 height: 54,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: _tabs.asMap().entries.map((entry) {
+                  children: tabs.asMap().entries.map((entry) {
                     final index = entry.key;
                     final tab = entry.value;
                     final isSelected =

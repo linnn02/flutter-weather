@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/data/services/device_info_service.dart';
 import 'package:weather_outfit_advisor/ui/features/settings/view_models/settings_view_model.dart';
 import 'package:weather_outfit_advisor/ui/features/auth/auth_view_model.dart';
@@ -42,6 +43,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final vm = context.watch<SettingsViewModel>();
     final authVm = context.watch<AuthViewModel>();
+    final l10n = AppLocalizations.of(context);
 
     final isDark = vm.themeMode == ThemeMode.dark ||
         (vm.themeMode == ThemeMode.system &&
@@ -218,6 +220,59 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       padding: const EdgeInsets.all(12),
                       child: Column(
                         children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  const Icon(Icons.language,
+                                      color: Color(0xFF34C759), size: 22),
+                                  const SizedBox(width: 12),
+                                  Text(
+                                    l10n?.language ?? 'Язык интерфейса',
+                                    style: TextStyle(
+                                      color: rowTextColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              DropdownButton<String>(
+                                value: vm.language,
+                                dropdownColor: isDark
+                                    ? const Color(0xFF1E1E24)
+                                    : Colors.white,
+                                underline: const SizedBox.shrink(),
+                                icon: Icon(
+                                  Icons.unfold_more,
+                                  color: rowSubtextColor,
+                                  size: 18,
+                                ),
+                                items: [
+                                  DropdownMenuItem(
+                                    value: 'ru',
+                                    child: Text(l10n?.russian ?? 'Русский',
+                                        style: TextStyle(color: rowTextColor)),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'kk',
+                                    child: Text(l10n?.kazakh ?? 'Қазақша',
+                                        style: TextStyle(color: rowTextColor)),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'en',
+                                    child: Text(l10n?.english ?? 'English',
+                                        style: TextStyle(color: rowTextColor)),
+                                  ),
+                                ],
+                                onChanged: (lang) {
+                                  if (lang != null) vm.setLanguage(lang);
+                                },
+                              ),
+                            ],
+                          ),
+                          Divider(color: dividerColor, height: 16),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [

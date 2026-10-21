@@ -37,6 +37,14 @@ class SettingsViewModel extends ChangeNotifier {
   TimeOfDay _notificationTime = const TimeOfDay(hour: 8, minute: 0);
   TimeOfDay get notificationTime => _notificationTime;
 
+  Locale get locale {
+    return switch (_language) {
+      'kk' => const Locale('kk'),
+      'en' => const Locale('en'),
+      _ => const Locale('ru'),
+    };
+  }
+
   /// Обновить текущего пользователя и загрузить его настройки из Firestore
   void updateCurrentUser(String? uid) {
     _currentUserId = uid;
