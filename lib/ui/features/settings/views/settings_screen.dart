@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/data/services/device_info_service.dart';
 import 'package:weather_outfit_advisor/ui/features/settings/view_models/settings_view_model.dart';
@@ -590,6 +591,42 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       onPressed: _loadDeviceInfo,
                                     ),
                                   ],
+                                ),
+                                Divider(color: dividerColor, height: 16),
+                                Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: TextButton.icon(
+                                    icon: const Icon(Icons.bug_report_outlined,
+                                        size: 16, color: Colors.redAccent),
+                                    label: const Text(
+                                      'Тест отчёта Crashlytics',
+                                      style: TextStyle(
+                                          color: Colors.redAccent,
+                                          fontSize: 13),
+                                    ),
+                                    style: TextButton.styleFrom(
+                                      padding: EdgeInsets.zero,
+                                    ),
+                                    onPressed: () {
+                                      FirebaseCrashlytics.instance.log(
+                                          'User triggered manual test log');
+                                      FirebaseCrashlytics.instance.recordError(
+                                        Exception(
+                                            'Тестовая ошибка для проверки Crashlytics'),
+                                        StackTrace.current,
+                                        reason:
+                                            'Тестирование отчёта об ошибке (Неделя 14)',
+                                      );
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                              'Отчёт об ошибке отправлен в Firebase Crashlytics'),
+                                          duration: Duration(seconds: 3),
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ),
                               ],
                             ),
