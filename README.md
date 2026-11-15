@@ -113,3 +113,35 @@ Weather & Outfit Advisor — это мобильное приложение, к�
 В проекте написаны юнит-тесты бизнес-логики, моделей и виджетов.
 Запуск всех тестов:
 flutter test
+
+Проверка покрытия:
+flutter test --coverage test/
+
+Порог покрытия в CI: не менее 40% строк. Текущий локальный результат при проверке 29.11.2026: 54,57% (525/962).
+
+Сквозной тест запускается на desktop-устройстве:
+flutter test integration_test -d windows
+
+## Release и Crashlytics
+
+Android release подписывается ключом из `android/key.properties` (сам ключ не хранится в Git), собирается с обфускацией и выгружает символы в `build/symbols`:
+
+```bash
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+```
+
+Для проверки Crashlytics в приложении откройте Настройки → «Тест отчёта Crashlytics», затем проверьте событие в Firebase Console после доставки сборки на физическое Android-устройство. Подробный пакет материалов находится в `docs/store/`.
+
+## Прогресс проекта
+
+Состояние на 15.11.2026:
+
+- Основные экраны погоды, прогноза, карты, одежды, избранного и настроек готовы.
+- Подключены Firebase Authentication, Firestore, FCM и Crashlytics.
+- Добавлены unit-, widget- и integration-тесты; покрытие кода — 54,57%.
+- CI проверяет форматирование, анализ, тесты, покрытие и Android-сборку.
+- Подготовлены подписанные AAB/APK с обфускацией.
+- Добавлена иконка приложения и единое название `Weather & Outfit Advisor`.
+- Материалы магазина и политика конфиденциальности находятся в `docs/store/`.
+
+Готовый APK можно скачать из [последнего релиза GitHub](https://github.com/linnn02/flutter-weather/releases/latest/download/app-release.apk).
