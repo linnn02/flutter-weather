@@ -1,6 +1,6 @@
 {
-    "name": "weather_outfit_advisor",
-    "short_name": "weather_outfit_advisor",
+    "name": "Weather & Outfit Advisor",
+    "short_name": "Weather Advisor",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
