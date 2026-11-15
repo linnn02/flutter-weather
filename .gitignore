@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Keystore and signing keys
+*.jks
+*.keystore
+key.properties
+**/android/key.properties
+build/app/outputs/bundle/
+
