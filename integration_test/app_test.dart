@@ -7,16 +7,27 @@ import 'package:weather_outfit_advisor/main.dart' as app;
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<void> settleWithoutWaitingForAnimations(WidgetTester tester) async {
+  Future<void> launchApp(WidgetTester tester) async {
+    await app.main().timeout(
+          const Duration(seconds: 30),
+          onTimeout: () => throw TestFailure(
+            'Приложение не завершило инициализацию за 30 секунд. '
+            'Проверьте Firebase, локальное хранилище и тестовый режим.',
+          ),
+        );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
+  }
+
+  Future<void> pumpWithoutWaitingForAnimations(WidgetTester tester) async {
     // The weather screen can keep a shimmer/loading animation alive while the
     // network request is pending. pumpAndSettle would wait forever in CI.
-    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(seconds: 1));
   }
 
   group('App Integration Tests', () {
     testWidgets('App launches and shows bottom navigation', (tester) async {
-      app.main();
-      await settleWithoutWaitingForAnimations(tester);
+      await launchApp(tester);
 
       // Bottom nav should be visible
       expect(find.text('Погода'), findsOneWidget);
@@ -28,8 +39,7 @@ void main() {
     });
 
     testWidgets('Navigation between tabs works', (tester) async {
-      app.main();
-      await settleWithoutWaitingForAnimations(tester);
+      await launchApp(tester);
 
       // Navigate to Forecast
       await tester.tap(find.text('Прогноз'));
@@ -52,15 +62,13 @@ void main() {
     });
 
     testWidgets('Search bar is visible on home screen', (tester) async {
-      app.main();
-      await settleWithoutWaitingForAnimations(tester);
+      await launchApp(tester);
 
       expect(find.text('Поиск города...'), findsOneWidget);
     });
 
     testWidgets('Settings screen shows theme selector', (tester) async {
-      app.main();
-      await settleWithoutWaitingForAnimations(tester);
+      await launchApp(tester);
 
       await tester.tap(find.text('Опции'));
       await tester.pump(const Duration(seconds: 1));
@@ -71,11 +79,10 @@ void main() {
     });
 
     testWidgets('Can toggle dark theme', (tester) async {
-      app.main();
-      await tester.pumpAndSettle(const Duration(seconds: 3));
+      await launchApp(tester);
 
       await tester.tap(find.text('Опции'));
-      await tester.pumpAndSettle();
+      await pumpWithoutWaitingForAnimations(tester);
 
       await tester.tap(find.text('Тёмная'));
       await tester.pump(const Duration(seconds: 1));
@@ -86,8 +93,7 @@ void main() {
     });
 
     testWidgets('Favorites screen shows add button', (tester) async {
-      app.main();
-      await settleWithoutWaitingForAnimations(tester);
+      await launchApp(tester);
 
       await tester.tap(find.text('Города'));
       await tester.pump(const Duration(seconds: 1));
@@ -96,8 +102,7 @@ void main() {
     });
 
     testWidgets('Can open add city dialog in favorites', (tester) async {
-      app.main();
-      await settleWithoutWaitingForAnimations(tester);
+      await launchApp(tester);
 
       await tester.tap(find.text('Города'));
       await tester.pump(const Duration(seconds: 1));

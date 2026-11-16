@@ -27,7 +27,7 @@ import 'package:weather_outfit_advisor/ui/features/auth/auth_view_model.dart';
 import 'package:weather_outfit_advisor/ui/core/app_router.dart';
 import 'package:weather_outfit_advisor/firebase_options.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   const integrationTest = bool.fromEnvironment('INTEGRATION_TEST');
 

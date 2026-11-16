@@ -71,6 +71,19 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Install Android NDK
+        run: sdkmanager "ndk;28.2.13676358"
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -87,6 +100,7 @@ jobs:
   integration-test:
     name: Integration test
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     needs: analyze-and-test
     env:
       # GitHub-hosted Linux runners may not expose KVM. This enables the
@@ -105,14 +119,25 @@ jobs:
           flutter-version: '3.47.1'
           channel: stable
           cache: true
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+      - name: Install Android NDK
+        run: sdkmanager "ndk;28.2.13676358"
       - name: Install dependencies
         run: flutter pub get
       - name: Run integration test on Android Emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
+          api-level: 30
+          target: default
+          arch: x86
           profile: pixel_2
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel off
-          script: flutter test integration_test -d emulator-5554 --dart-define=INTEGRATION_TEST=true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel off -no-metrics
+          script: timeout 12m flutter test integration_test -d emulator-5554 --dart-define=INTEGRATION_TEST=true --reporter expanded
