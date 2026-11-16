@@ -12,7 +12,7 @@
 - Покрытие строк: **54,57% (525/962)** по `coverage/lcov.info`, требование >40% выполнено.
 - GitHub Actions проверяет форматирование, анализ, тесты, порог покрытия, integration-тест и сборку Android.
 
-Примечание: integration-тест в CI запускается на Linux desktop. На локальном компьютере нужно явно выбрать desktop-устройство (`-d windows`, `-d linux` или `-d macos`).
+Примечание: integration-тест в CI запускается на Android Emulator. Локально нужно явно выбрать подключённое устройство, например `flutter test integration_test -d emulator-5554`.
 
 ## Неделя 14 — публикация
 
