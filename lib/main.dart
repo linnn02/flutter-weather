@@ -29,6 +29,7 @@ import 'package:weather_outfit_advisor/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  const integrationTest = bool.fromEnvironment('INTEGRATION_TEST');
 
   // Инициализация Firebase с официальными опциями
   bool isFirebaseInitialized = false;
@@ -59,7 +60,9 @@ void main() async {
   // FCM/notification services can wait for permissions or network on a fresh
   // emulator. The app must still open while that optional service starts.
   try {
-    await notificationService.init().timeout(const Duration(seconds: 15));
+    await notificationService
+        .init(enableRemoteMessaging: !integrationTest)
+        .timeout(const Duration(seconds: 15));
   } catch (e) {
     if (kDebugMode) {
       debugPrint('Notification initialization notice: $e');
@@ -71,6 +74,7 @@ void main() async {
       localStorageService: localStorageService,
       notificationService: notificationService,
       isFirebaseInitialized: isFirebaseInitialized,
+      bypassAuth: integrationTest,
     ),
   );
 }
@@ -81,11 +85,13 @@ class WeatherOutfitApp extends StatefulWidget {
     required this.localStorageService,
     required this.notificationService,
     this.isFirebaseInitialized = false,
+    this.bypassAuth = false,
   });
 
   final LocalStorageService localStorageService;
   final NotificationService notificationService;
   final bool isFirebaseInitialized;
+  final bool bypassAuth;
 
   @override
   State<WeatherOutfitApp> createState() => _WeatherOutfitAppState();
@@ -143,7 +149,9 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
       userRepository: _userRepository,
       currentUserId: _authRepository.currentUser?.uid,
     );
-    unawaited(_settingsViewModel.initializeNotifications());
+    if (!widget.bypassAuth) {
+      unawaited(_settingsViewModel.initializeNotifications());
+    }
 
     _homeViewModel = HomeViewModel(
       weatherRepository: _weatherRepository,
@@ -164,7 +172,10 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
     _settingsViewModel.addListener(_handleSettingsChange);
 
     // Создаем защищенный роутер с AuthState
-    _router = AppRouter.createRouter(_authViewModel);
+    _router = AppRouter.createRouter(
+      _authViewModel,
+      bypassAuth: widget.bypassAuth,
+    );
   }
 
   void _handleAuthChange() {
