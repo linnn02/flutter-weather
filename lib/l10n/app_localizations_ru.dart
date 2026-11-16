@@ -121,4 +121,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get selectedPoint => 'Выбранная точка';
+
+  @override
+  String get detailedForecast => 'Подробный прогноз';
+
+  @override
+  String get chooseCity => 'Выберите город на главном экране';
+
+  @override
+  String get outfitRecommendations => 'Рекомендации по одежде';
+
+  @override
+  String get citiesTitle => 'Избранные города';
 }

@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (homeVm.weather != null) {
         context
             .read<ForecastViewModel>()
-            .loadForecast(homeVm.weather!.cityName);
+            .loadForecastForWeather(homeVm.weather!);
       }
     });
   }
@@ -82,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   await vm.refresh();
                   if (!context.mounted) return;
                   if (vm.weather != null) {
-                    await forecastVm.loadForecast(vm.weather!.cityName);
+                    await forecastVm.loadForecastForWeather(vm.weather!);
                   }
                 },
                 child: CustomScrollView(
@@ -103,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             await vm.refresh();
                             if (context.mounted && vm.weather != null) {
                               await forecastVm
-                                  .loadForecast(vm.weather!.cityName);
+                                  .loadForecastForWeather(vm.weather!);
                             }
                           },
                         ),

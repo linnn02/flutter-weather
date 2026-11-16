@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/ui/features/home/view_models/home_view_model.dart';
 import 'package:weather_outfit_advisor/ui/features/forecast/view_models/forecast_view_model.dart';
 import 'package:weather_outfit_advisor/ui/features/settings/view_models/settings_view_model.dart';
@@ -22,7 +23,12 @@ class _ForecastScreenState extends State<ForecastScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final city = context.read<HomeViewModel>().weather?.cityName ?? '';
       if (city.isNotEmpty) {
-        context.read<ForecastViewModel>().loadForecast(city);
+        final weather = context.read<HomeViewModel>().weather;
+        if (weather != null) {
+          context.read<ForecastViewModel>().loadForecastForWeather(weather);
+        } else if (city.isNotEmpty) {
+          context.read<ForecastViewModel>().loadForecast(city);
+        }
       }
     });
   }
@@ -32,6 +38,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
     final homeVm = context.watch<HomeViewModel>();
     final vm = context.watch<ForecastViewModel>();
     final settings = context.watch<SettingsViewModel>();
+    final l10n = AppLocalizations.of(context);
     final isForceDark = settings.themeMode == ThemeMode.dark;
     final isForceLight = settings.themeMode == ThemeMode.light;
 
@@ -67,7 +74,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
                       Text(
                         homeVm.weather != null
                             ? homeVm.weather!.cityName
-                            : 'Прогноз',
+                            : (l10n?.tabForecast ?? 'Прогноз'),
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.7),
                           fontSize: 14,
@@ -76,8 +83,8 @@ class _ForecastScreenState extends State<ForecastScreen> {
                         ),
                       ),
                       const SizedBox(height: 2),
-                      const Text(
-                        'Подробный прогноз',
+                      Text(
+                        l10n?.detailedForecast ?? 'Подробный прогноз',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 32,
@@ -90,7 +97,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
                 ),
               ),
               if (vm.state == ForecastState.loading)
-                const SliverFillRemaining(
+                SliverFillRemaining(
                   child: Center(
                       child: CircularProgressIndicator(color: Colors.white)),
                 )
@@ -98,7 +105,8 @@ class _ForecastScreenState extends State<ForecastScreen> {
                 SliverFillRemaining(
                   child: Center(
                     child: Text(
-                      vm.errorMessage ?? 'Ошибка загрузки',
+                      vm.errorMessage ??
+                          (l10n?.loadWeather ?? 'Ошибка загрузки'),
                       style: const TextStyle(color: Colors.white),
                     ),
                   ),
@@ -128,10 +136,10 @@ class _ForecastScreenState extends State<ForecastScreen> {
                   ),
                 )
               else
-                const SliverFillRemaining(
+                SliverFillRemaining(
                   child: Center(
                     child: Text(
-                      'Выберите город на главном экране',
+                      l10n?.chooseCity ?? 'Выберите город на главном экране',
                       style: TextStyle(color: Colors.white70),
                     ),
                   ),

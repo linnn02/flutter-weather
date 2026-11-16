@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:weather_outfit_advisor/data/repositories/weather_repository.dart';
 import 'package:weather_outfit_advisor/domain/models/forecast_model.dart';
+import 'package:weather_outfit_advisor/domain/models/weather_model.dart';
 
 enum ForecastState { initial, loading, success, error }
 
@@ -40,5 +41,27 @@ class ForecastViewModel extends ChangeNotifier {
       _state = ForecastState.error;
     }
     notifyListeners();
+  }
+
+  Future<void> loadForecastByCoords(double lat, double lon) async {
+    _currentCity = '';
+    _state = ForecastState.loading;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      _hourlyForecast =
+          await _weatherRepository.getHourlyForecastByCoords(lat, lon);
+      _dailyForecast = DailyForecastModel.fromHourlyList(_hourlyForecast);
+      _state = ForecastState.success;
+    } catch (e) {
+      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+      _state = ForecastState.error;
+    }
+    notifyListeners();
+  }
+
+  Future<void> loadForecastForWeather(WeatherModel weather) {
+    return loadForecastByCoords(weather.latitude, weather.longitude);
   }
 }

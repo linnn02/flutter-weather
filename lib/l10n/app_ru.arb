@@ -38,4 +38,8 @@
   "add": "Добавить",
   "loadWeather": "Загрузить погоду",
   "selectedPoint": "Выбранная точка"
+  ,"detailedForecast": "Подробный прогноз"
+  ,"chooseCity": "Выберите город на главном экране"
+  ,"outfitRecommendations": "Рекомендации по одежде"
+  ,"citiesTitle": "Избранные города"
 }

@@ -121,4 +121,16 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get selectedPoint => 'Таңдалған нүкте';
+
+  @override
+  String get detailedForecast => 'Толық болжам';
+
+  @override
+  String get chooseCity => 'Басты экраннан қаланы таңдаңыз';
+
+  @override
+  String get outfitRecommendations => 'Киім бойынша ұсыныстар';
+
+  @override
+  String get citiesTitle => 'Таңдаулы қалалар';
 }

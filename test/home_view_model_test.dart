@@ -13,6 +13,9 @@ class FakeWeatherRepository implements WeatherRepository {
   bool shouldThrow = false;
 
   @override
+  void setLanguage(String language) {}
+
+  @override
   Future<WeatherModel> getCurrentWeather(String cityName) async {
     if (shouldThrow) throw Exception('Нет соединения');
     return currentWeatherToReturn!;
@@ -23,6 +26,16 @@ class FakeWeatherRepository implements WeatherRepository {
     if (shouldThrow) throw Exception('Нет соединения');
     return currentWeatherToReturn!;
   }
+
+  @override
+  Future<List<HourlyForecastModel>> getHourlyForecastByCoords(
+          double lat, double lon) async =>
+      [];
+
+  @override
+  Future<List<DailyForecastModel>> getDailyForecastByCoords(
+          double lat, double lon) async =>
+      [];
 
   @override
   Future<List<HourlyForecastModel>> getHourlyForecast(String cityName) async =>

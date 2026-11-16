@@ -35,6 +35,9 @@ class FakeFavoritesWeatherRepository implements WeatherRepository {
   WeatherModel? weatherToReturn;
 
   @override
+  void setLanguage(String language) {}
+
+  @override
   Future<WeatherModel> getCurrentWeather(String cityName) async =>
       weatherToReturn!;
 
@@ -42,6 +45,16 @@ class FakeFavoritesWeatherRepository implements WeatherRepository {
   Future<WeatherModel> getCurrentWeatherByCoords(
           double lat, double lon) async =>
       throw UnimplementedError();
+
+  @override
+  Future<List<HourlyForecastModel>> getHourlyForecastByCoords(
+          double lat, double lon) async =>
+      [];
+
+  @override
+  Future<List<DailyForecastModel>> getDailyForecastByCoords(
+          double lat, double lon) async =>
+      [];
 
   @override
   Future<List<HourlyForecastModel>> getHourlyForecast(String cityName) async =>
