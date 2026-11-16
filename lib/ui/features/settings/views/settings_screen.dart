@@ -316,16 +316,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 ),
                                 items: [
                                   DropdownMenuItem(
+                                    key: const ValueKey('theme_system'),
                                     value: ThemeMode.system,
                                     child: Text('Авто',
                                         style: TextStyle(color: rowTextColor)),
                                   ),
                                   DropdownMenuItem(
+                                    key: const ValueKey('theme_light'),
                                     value: ThemeMode.light,
                                     child: Text('Светлая',
                                         style: TextStyle(color: rowTextColor)),
                                   ),
                                   DropdownMenuItem(
+                                    key: const ValueKey('theme_dark'),
                                     value: ThemeMode.dark,
                                     child: Text('Темная',
                                         style: TextStyle(color: rowTextColor)),
@@ -468,45 +471,48 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                           if (vm.notificationsEnabled) ...[
                             Divider(color: dividerColor, height: 16),
-                            ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: Icon(Icons.schedule,
-                                  color: rowSubtextColor, size: 20),
-                              title: Text(
-                                l10n?.notificationTime ?? 'Время отправки',
-                                style: TextStyle(
-                                    color: rowTextColor, fontSize: 15),
-                              ),
-                              trailing: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: isDark
-                                      ? Colors.white.withValues(alpha: 0.12)
-                                      : const Color(0xFF007AFF)
-                                          .withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Text(
-                                  '${vm.notificationTime.hour.toString().padLeft(2, '0')}:${vm.notificationTime.minute.toString().padLeft(2, '0')}',
+                            Material(
+                              color: Colors.transparent,
+                              child: ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                leading: Icon(Icons.schedule,
+                                    color: rowSubtextColor, size: 20),
+                                title: Text(
+                                  l10n?.notificationTime ?? 'Время отправки',
                                   style: TextStyle(
+                                      color: rowTextColor, fontSize: 15),
+                                ),
+                                trailing: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10, vertical: 4),
+                                  decoration: BoxDecoration(
                                     color: isDark
-                                        ? const Color(0xFF64D2FF)
-                                        : const Color(0xFF007AFF),
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
+                                        ? Colors.white.withValues(alpha: 0.12)
+                                        : const Color(0xFF007AFF)
+                                            .withValues(alpha: 0.12),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Text(
+                                    '${vm.notificationTime.hour.toString().padLeft(2, '0')}:${vm.notificationTime.minute.toString().padLeft(2, '0')}',
+                                    style: TextStyle(
+                                      color: isDark
+                                          ? const Color(0xFF64D2FF)
+                                          : const Color(0xFF007AFF),
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                 ),
+                                onTap: () async {
+                                  final time = await showTimePicker(
+                                    context: context,
+                                    initialTime: vm.notificationTime,
+                                  );
+                                  if (time != null) {
+                                    await vm.setNotificationTime(time);
+                                  }
+                                },
                               ),
-                              onTap: () async {
-                                final time = await showTimePicker(
-                                  context: context,
-                                  initialTime: vm.notificationTime,
-                                );
-                                if (time != null) {
-                                  await vm.setNotificationTime(time);
-                                }
-                              },
                             ),
                           ],
                         ],
