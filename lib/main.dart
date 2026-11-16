@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -142,6 +143,7 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
       userRepository: _userRepository,
       currentUserId: _authRepository.currentUser?.uid,
     );
+    unawaited(_settingsViewModel.initializeNotifications());
 
     _homeViewModel = HomeViewModel(
       weatherRepository: _weatherRepository,

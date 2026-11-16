@@ -147,6 +147,17 @@ class SettingsViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Restore the daily reminder after the app has initialized its plugins.
+  Future<void> initializeNotifications() async {
+    if (!_notificationsEnabled) return;
+    try {
+      await _scheduleNotification();
+    } catch (_) {
+      // Notifications are optional; the app must remain usable if the OS
+      // denies scheduling permission.
+    }
+  }
+
   Future<void> setNotificationTime(TimeOfDay time) async {
     _notificationTime = time;
     final timeStr =
