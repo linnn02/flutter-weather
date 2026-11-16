@@ -111,14 +111,23 @@ jobs:
   integration-test:
     name: Integration test
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     needs: analyze-and-test
-    env:
-      # GitHub-hosted Linux runners may not expose KVM. This enables the
-      # emulator's supported software CPU fallback instead of boot timeout.
-      ANDROID_I_WANT_MY_TCG: 'yes'
     steps:
       - uses: actions/checkout@v4
+      - name: Enable KVM
+        shell: bash
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify KVM
+        shell: bash
+        run: |
+          test -e /dev/kvm || { echo '/dev/kvm is not available'; exit 1; }
+          sudo chmod 0666 /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm || { echo '/dev/kvm is not readable and writable'; exit 1; }
+          ls -l /dev/kvm
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -152,22 +161,34 @@ jobs:
             exit 1
           }
           "$sdkmanager_path" "ndk;28.2.13676358"
+      - name: Verify Android system image
+        shell: bash
+        run: |
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager_path="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager_path" ]; then
+            sdkmanager_path="$(find "$sdk_root/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          fi
+          "$sdkmanager_path" --list | grep -F "system-images;android-34;google_apis;x86_64" || {
+            echo 'Required Android system image is not available from sdkmanager' >&2
+            exit 1
+          }
       - name: Install dependencies
         run: flutter pub get
       - name: Run integration test on Android Emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel off -no-metrics
-          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
+          emulator-boot-timeout: 600
           script: |
             set -o pipefail
             flutter devices
             adb -s emulator-5554 get-state
-            if ! timeout 8m flutter test integration_test -d emulator-5554 --dart-define=INTEGRATION_TEST=true --reporter expanded; then
+            if ! timeout 20m flutter test integration_test -d emulator-5554 --dart-define=INTEGRATION_TEST=true --reporter expanded; then
               echo 'Интеграционный тест завершился с ошибкой. Последние логи Android:'
               adb -s emulator-5554 logcat -d -t 500 || true
               exit 1
