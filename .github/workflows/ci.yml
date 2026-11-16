@@ -157,9 +157,18 @@ jobs:
       - name: Run integration test on Android Emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
-          target: default
-          arch: x86
+          api-level: 35
+          target: google_apis
+          arch: x86_64
           profile: pixel_2
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel off -no-metrics
-          script: timeout 12m flutter test integration_test -d emulator-5554 --dart-define=INTEGRATION_TEST=true --reporter expanded
+          emulator-boot-timeout: 900
+          script: |
+            set -o pipefail
+            flutter devices
+            adb -s emulator-5554 get-state
+            if ! timeout 8m flutter test integration_test -d emulator-5554 --dart-define=INTEGRATION_TEST=true --reporter expanded; then
+              echo 'Интеграционный тест завершился с ошибкой. Последние логи Android:'
+              adb -s emulator-5554 logcat -d -t 500 || true
+              exit 1
+            fi
