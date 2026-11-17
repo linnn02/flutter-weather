@@ -37,10 +37,10 @@ class OutfitScreen extends StatelessWidget {
         appBar: AppBar(
           title: Text(l10n?.outfitRecommendations ?? 'Рекомендации по одежде'),
         ),
-        body: const Center(
+        body: Center(
           child: Text(
-            'Загрузите погоду на главном экране',
-            style: TextStyle(color: Colors.white70),
+            l10n?.loadWeatherFirst ?? 'Загрузите погоду на главном экране',
+            style: const TextStyle(color: Colors.white70),
           ),
         ),
       );
@@ -68,7 +68,9 @@ class OutfitScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        weather != null ? weather.cityName : 'Гардероб',
+                        weather != null
+                            ? weather.cityName
+                            : (l10n?.tabOutfit ?? 'Гардероб'),
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.7),
                           fontSize: 14,
@@ -77,9 +79,9 @@ class OutfitScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 2),
-                      const Text(
-                        'Что надеть сегодня?',
-                        style: TextStyle(
+                      Text(
+                        l10n?.whatToWearToday ?? 'Что надеть сегодня?',
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 32,
                           fontWeight: FontWeight.bold,
@@ -135,27 +137,29 @@ class _OutfitSummaryCard extends StatelessWidget {
 
   final OutfitRecommendation outfit;
 
-  String get _categoryTitle => switch (outfit.category) {
-        OutfitCategory.hot => '🔥 ЖАРКАЯ ПОГОДА',
-        OutfitCategory.warm => '☀️ ТЕПЛАЯ ПОГОДА',
-        OutfitCategory.mild => '🌤️ КОМФОРТНО',
-        OutfitCategory.cool => '🌬️ ПРОХЛАДНО',
-        OutfitCategory.cold => '❄️ МОРОЗНО',
-        OutfitCategory.veryCold => '🥶 СИЛЬНЫЙ МОРОЗ',
-        OutfitCategory.rainy => '🌧️ ДОЖДЛИВО',
-        OutfitCategory.snowy => '🌨️ СНЕГОПАД',
-        OutfitCategory.stormy => '⛈️ ШТОРМ / ГРОЗА',
+  String _categoryTitle(AppLocalizations? l10n) => switch (outfit.category) {
+        OutfitCategory.hot => l10n?.outfitCatHot ?? '🔥 ЖАРКАЯ ПОГОДА',
+        OutfitCategory.warm => l10n?.outfitCatWarm ?? '☀️ ТЕПЛАЯ ПОГОДА',
+        OutfitCategory.mild => l10n?.outfitCatMild ?? '🌤️ КОМФОРТНО',
+        OutfitCategory.cool => l10n?.outfitCatCool ?? '🌬️ ПРОХЛАДНО',
+        OutfitCategory.cold => l10n?.outfitCatCold ?? '❄️ МОРОЗНО',
+        OutfitCategory.veryCold =>
+          l10n?.outfitCatVeryCold ?? '🥶 СИЛЬНЫЙ МОРОЗ',
+        OutfitCategory.rainy => l10n?.outfitCatRainy ?? '🌧️ ДОЖДЛИВО',
+        OutfitCategory.snowy => l10n?.outfitCatSnowy ?? '🌨️ СНЕГОПАД',
+        OutfitCategory.stormy => l10n?.outfitCatStormy ?? '⛈️ ШТОРМ / ГРОЗА',
       };
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return IosGlassCard(
       padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _categoryTitle,
+            _categoryTitle(l10n),
             style: const TextStyle(
               color: Color(0xFF64D2FF),
               fontSize: 12,
@@ -250,7 +254,7 @@ class _IosTipsCard extends StatelessWidget {
                   size: 16, color: Color(0xFFFFD60A)),
               const SizedBox(width: 6),
               Text(
-                'СОВЕТЫ ДНЯ',
+                AppLocalizations.of(context)?.tipsOfTheDay ?? 'СОВЕТЫ ДНЯ',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.65),
                   fontSize: 11.5,

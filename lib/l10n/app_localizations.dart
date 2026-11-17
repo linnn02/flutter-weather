@@ -160,6 +160,294 @@ abstract class AppLocalizations {
   /// **'Автономный режим (показаны кэшированные данные)'**
   String get offlineMode;
 
+  /// No description provided for @offlineModeBanner.
+  ///
+  /// In ru, this message translates to:
+  /// **'Автономный режим — сохраненные данные'**
+  String get offlineModeBanner;
+
+  /// No description provided for @errorLoadingWeather.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка загрузки погоды'**
+  String get errorLoadingWeather;
+
+  /// No description provided for @retry.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторить'**
+  String get retry;
+
+  /// No description provided for @todayConditionSummary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня ожидается {desc}, температура до {temp}.'**
+  String todayConditionSummary(String desc, String temp);
+
+  /// No description provided for @currentLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текущее место'**
+  String get currentLocation;
+
+  /// No description provided for @tempMaxShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Макс.: {temp}'**
+  String tempMaxShort(String temp);
+
+  /// No description provided for @tempMinShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мин.: {temp}'**
+  String tempMinShort(String temp);
+
+  /// No description provided for @windLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'ВЕТЕР'**
+  String get windLabel;
+
+  /// No description provided for @windUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'{speed} м/с'**
+  String windUnit(String speed);
+
+  /// No description provided for @windGusts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Порывы до {speed} м/с'**
+  String windGusts(String speed);
+
+  /// No description provided for @humidityLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'ВЛАЖНОСТЬ'**
+  String get humidityLabel;
+
+  /// No description provided for @dewPoint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Точка росы сейчас {temp}°'**
+  String dewPoint(String temp);
+
+  /// No description provided for @visibilityLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'ВИДИМОСТЬ'**
+  String get visibilityLabel;
+
+  /// No description provided for @visibilityUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'{distance} км'**
+  String visibilityUnit(String distance);
+
+  /// No description provided for @visibilityIdeal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Идеальная видимость'**
+  String get visibilityIdeal;
+
+  /// No description provided for @visibilityModerate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Умеренная видимость'**
+  String get visibilityModerate;
+
+  /// No description provided for @pressureLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'ДАВЛЕНИЕ'**
+  String get pressureLabel;
+
+  /// No description provided for @pressureUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'{pressure} гПа'**
+  String pressureUnit(String pressure);
+
+  /// No description provided for @pressureNormal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нормальное давление'**
+  String get pressureNormal;
+
+  /// No description provided for @nowLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сейчас'**
+  String get nowLabel;
+
+  /// No description provided for @stableWeatherSummary.
+  ///
+  /// In ru, this message translates to:
+  /// **'В течение дня ожидается стабильная погода.'**
+  String get stableWeatherSummary;
+
+  /// No description provided for @fiveDayForecast.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПРОГНОЗ НА 5 ДНЕЙ'**
+  String get fiveDayForecast;
+
+  /// No description provided for @todayLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня'**
+  String get todayLabel;
+
+  /// No description provided for @hourlyChartSummary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Почасовой график температуры и вероятности осадков на 24 часа.'**
+  String get hourlyChartSummary;
+
+  /// No description provided for @outfitCardTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'РЕКОМЕНДАЦИЯ ПО ОДЕЖДЕ'**
+  String get outfitCardTitle;
+
+  /// No description provided for @moreDetails.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подробнее'**
+  String get moreDetails;
+
+  /// No description provided for @moreItemsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'+{count} ещё предмета — нажмите для полного списка'**
+  String moreItemsHint(int count);
+
+  /// No description provided for @loadWeatherFirst.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузите погоду на главном экране'**
+  String get loadWeatherFirst;
+
+  /// No description provided for @whatToWearToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что надеть сегодня?'**
+  String get whatToWearToday;
+
+  /// No description provided for @tipsOfTheDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'СОВЕТЫ ДНЯ'**
+  String get tipsOfTheDay;
+
+  /// No description provided for @outfitCatHot.
+  ///
+  /// In ru, this message translates to:
+  /// **'🔥 ЖАРКАЯ ПОГОДА'**
+  String get outfitCatHot;
+
+  /// No description provided for @outfitCatWarm.
+  ///
+  /// In ru, this message translates to:
+  /// **'☀️ ТЕПЛАЯ ПОГОДА'**
+  String get outfitCatWarm;
+
+  /// No description provided for @outfitCatMild.
+  ///
+  /// In ru, this message translates to:
+  /// **'🌤️ КОМФОРТНО'**
+  String get outfitCatMild;
+
+  /// No description provided for @outfitCatCool.
+  ///
+  /// In ru, this message translates to:
+  /// **'🌬️ ПРОХЛАДНО'**
+  String get outfitCatCool;
+
+  /// No description provided for @outfitCatCold.
+  ///
+  /// In ru, this message translates to:
+  /// **'❄️ МОРОЗНО'**
+  String get outfitCatCold;
+
+  /// No description provided for @outfitCatVeryCold.
+  ///
+  /// In ru, this message translates to:
+  /// **'🥶 СИЛЬНЫЙ МОРОЗ'**
+  String get outfitCatVeryCold;
+
+  /// No description provided for @outfitCatRainy.
+  ///
+  /// In ru, this message translates to:
+  /// **'🌧️ ДОЖДЛИВО'**
+  String get outfitCatRainy;
+
+  /// No description provided for @outfitCatSnowy.
+  ///
+  /// In ru, this message translates to:
+  /// **'🌨️ СНЕГОПАД'**
+  String get outfitCatSnowy;
+
+  /// No description provided for @outfitCatStormy.
+  ///
+  /// In ru, this message translates to:
+  /// **'⛈️ ШТОРМ / ГРОЗА'**
+  String get outfitCatStormy;
+
+  /// No description provided for @returnToCurrentCity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вернуться к текущему городу'**
+  String get returnToCurrentCity;
+
+  /// No description provided for @coordinatesText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Широта: {lat}, Долгота: {lon}'**
+  String coordinatesText(String lat, String lon);
+
+  /// No description provided for @weatherShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Погода'**
+  String get weatherShort;
+
+  /// No description provided for @currentCityLegend.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текущий город'**
+  String get currentCityLegend;
+
+  /// No description provided for @favoritesLegend.
+  ///
+  /// In ru, this message translates to:
+  /// **'Избранные'**
+  String get favoritesLegend;
+
+  /// No description provided for @cityRemoved.
+  ///
+  /// In ru, this message translates to:
+  /// **'{city} удален из списка'**
+  String cityRemoved(String city);
+
+  /// No description provided for @loading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузка...'**
+  String get loading;
+
+  /// No description provided for @maxMinTemp.
+  ///
+  /// In ru, this message translates to:
+  /// **'Макс.: {max}, Мин.: {min}'**
+  String maxMinTemp(String max, String min);
+
+  /// No description provided for @cityNameHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название города...'**
+  String get cityNameHint;
+
   /// No description provided for @language.
   ///
   /// In ru, this message translates to:
@@ -190,11 +478,53 @@ abstract class AppLocalizations {
   /// **'Настройки'**
   String get settingsTitle;
 
+  /// No description provided for @profileAndSync.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПРОФИЛЬ И СИНХРОНИЗАЦИЯ'**
+  String get profileAndSync;
+
+  /// No description provided for @userDefaultName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пользователь'**
+  String get userDefaultName;
+
+  /// No description provided for @guestMode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Гостевой режим'**
+  String get guestMode;
+
+  /// No description provided for @logout.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выйти'**
+  String get logout;
+
+  /// No description provided for @logoutTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выход из аккаунта'**
+  String get logoutTitle;
+
+  /// No description provided for @logoutConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы уверены, что хотите выйти? Локальные данные сохранятся.'**
+  String get logoutConfirm;
+
   /// No description provided for @themeTitle.
   ///
   /// In ru, this message translates to:
   /// **'ОФОРМЛЕНИЕ'**
   String get themeTitle;
+
+  /// No description provided for @appTheme.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тема приложения'**
+  String get appTheme;
 
   /// No description provided for @themeLight.
   ///
@@ -250,6 +580,30 @@ abstract class AppLocalizations {
   /// **'О ПРИЛОЖЕНИИ'**
   String get aboutTitle;
 
+  /// No description provided for @appLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приложение'**
+  String get appLabel;
+
+  /// No description provided for @versionLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Версия'**
+  String get versionLabel;
+
+  /// No description provided for @weatherServerLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Метеосервер'**
+  String get weatherServerLabel;
+
+  /// No description provided for @cartographyLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Картография'**
+  String get cartographyLabel;
+
   /// No description provided for @systemServices.
   ///
   /// In ru, this message translates to:
@@ -291,6 +645,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Проверить'**
   String get checkButton;
+
+  /// No description provided for @crashlyticsTestButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тест отчёта Crashlytics'**
+  String get crashlyticsTestButton;
+
+  /// No description provided for @crashlyticsTestSent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отчёт об ошибке отправлен в Firebase Crashlytics'**
+  String get crashlyticsTestSent;
 
   /// No description provided for @emptyCities.
   ///
@@ -351,6 +717,144 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Избранные города'**
   String get citiesTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войдите, чтобы синхронизировать города и настройки'**
+  String get loginSubtitle;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'EMAIL'**
+  String get emailLabel;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите email'**
+  String get emailRequired;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите корректный email'**
+  String get emailInvalid;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПАРОЛЬ'**
+  String get passwordLabel;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите пароль'**
+  String get passwordRequired;
+
+  /// No description provided for @passwordMinLength.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль должен быть не менее 6 символов'**
+  String get passwordMinLength;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти'**
+  String get loginButton;
+
+  /// No description provided for @orDivider.
+  ///
+  /// In ru, this message translates to:
+  /// **'или'**
+  String get orDivider;
+
+  /// No description provided for @signInWithGoogle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти с Google'**
+  String get signInWithGoogle;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет аккаунта?'**
+  String get noAccount;
+
+  /// No description provided for @registerButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Зарегистрироваться'**
+  String get registerButton;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создать аккаунт'**
+  String get createAccount;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заполните данные для создания профиля в Firebase'**
+  String get registerSubtitle;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'ИМЯ'**
+  String get nameLabel;
+
+  /// No description provided for @nameHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Иван Иванов'**
+  String get nameHint;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите имя'**
+  String get nameRequired;
+
+  /// No description provided for @passwordMinHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Минимум 6 символов'**
+  String get passwordMinHint;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПОДТВЕРЖДЕНИЕ ПАРОЛЯ'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @confirmPasswordHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторите пароль'**
+  String get confirmPasswordHint;
+
+  /// No description provided for @confirmPasswordRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите пароль'**
+  String get confirmPasswordRequired;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароли не совпадают'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уже есть аккаунт?'**
+  String get alreadyHaveAccount;
 }
 
 class _AppLocalizationsDelegate

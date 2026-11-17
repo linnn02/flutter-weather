@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/domain/models/weather_model.dart';
 import 'package:weather_outfit_advisor/ui/features/settings/view_models/settings_view_model.dart';
 
@@ -15,13 +16,16 @@ class WeatherCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         // City Name (iOS SF Pro style)
         Text(
-          weather.cityName.isNotEmpty ? weather.cityName : 'Текущее место',
+          weather.cityName.isNotEmpty
+              ? weather.cityName
+              : (l10n?.currentLocation ?? 'Текущее место'),
           style: const TextStyle(
             color: Colors.white,
             fontSize: 34,
@@ -64,7 +68,8 @@ class WeatherCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'Макс.: ${settings.formatTemp(weather.tempMax)}',
+              l10n?.tempMaxShort(settings.formatTemp(weather.tempMax)) ??
+                  'Макс.: ${settings.formatTemp(weather.tempMax)}',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
                 fontSize: 15,
@@ -73,7 +78,8 @@ class WeatherCard extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Text(
-              'Мин.: ${settings.formatTemp(weather.tempMin)}',
+              l10n?.tempMinShort(settings.formatTemp(weather.tempMin)) ??
+                  'Мин.: ${settings.formatTemp(weather.tempMin)}',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
                 fontSize: 15,

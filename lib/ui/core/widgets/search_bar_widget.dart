@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 
 /// Apple iOS-style blurred pill search bar with cancel and clear capabilities
 class SearchBarWidget extends StatefulWidget {
@@ -47,6 +48,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: BackdropFilter(
@@ -83,7 +85,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                   textInputAction: TextInputAction.search,
                   onSubmitted: (_) => _submit(),
                   decoration: InputDecoration(
-                    hintText: 'Поиск города...',
+                    hintText: l10n?.searchHint ?? 'Поиск города...',
                     hintStyle: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 15,
@@ -122,7 +124,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                 )
               else if (widget.onRefresh != null)
                 Tooltip(
-                  message: 'Обновить погоду',
+                  message: l10n?.refreshWeather ?? 'Обновить погоду',
                   child: GestureDetector(
                     onTap: widget.onRefresh,
                     child: Container(

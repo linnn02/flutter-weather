@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/ui/features/home/view_models/home_view_model.dart';
 import 'package:weather_outfit_advisor/ui/features/forecast/view_models/forecast_view_model.dart';
 import 'package:weather_outfit_advisor/ui/features/settings/view_models/settings_view_model.dart';
@@ -48,6 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
         final vm = context.read<HomeViewModel>();
         final forecastVm = context.watch<ForecastViewModel>();
         final settings = context.watch<SettingsViewModel>();
+        final l10n = AppLocalizations.of(context);
 
         final isForceDark = settings.themeMode == ThemeMode.dark;
         final isForceLight = settings.themeMode == ThemeMode.light;
@@ -134,7 +136,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: _ErrorView(
-                          message: vm.errorMessage ?? 'Ошибка загрузки погоды',
+                          message: vm.errorMessage ??
+                              (l10n?.errorLoadingWeather ??
+                                  'Ошибка загрузки погоды'),
                           onRetry: vm.loadWeatherByLocation,
                         ),
                       )
@@ -160,7 +164,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                 IosHourlyForecastCard(
                                   hourly: forecastVm.hourlyForecast,
                                   settings: settings,
-                                  conditionSummary:
+                                  conditionSummary: l10n?.todayConditionSummary(
+                                        vm.weather!.weatherDescription
+                                            .toLowerCase(),
+                                        settings
+                                            .formatTemp(vm.weather!.tempMax),
+                                      ) ??
                                       'Сегодня ожидается ${vm.weather!.weatherDescription.toLowerCase()}, температура до ${settings.formatTemp(vm.weather!.tempMax)}.',
                                 ),
                                 const SizedBox(height: 12),
@@ -202,20 +211,22 @@ class _HomeScreenState extends State<HomeScreen> {
 class _OfflineBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
         color: const Color(0xFFFF9500).withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(Icons.wifi_off, color: Colors.white, size: 16),
-          SizedBox(width: 8),
+          const Icon(Icons.wifi_off, color: Colors.white, size: 16),
+          const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Автономный режим — сохраненные данные',
-              style: TextStyle(
+              l10n?.offlineModeBanner ??
+                  'Автономный режим — сохраненные данные',
+              style: const TextStyle(
                   color: Colors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w500),
@@ -252,7 +263,7 @@ class _ErrorView extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Повторить'),
+              label: Text(AppLocalizations.of(context)?.retry ?? 'Повторить'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: const Color(0xFF2C74B3),

@@ -102,7 +102,7 @@ void main() {
       );
       expect(
         themeItems.map((item) => (item.child as Text).data),
-        ['Авто', 'Светлая', 'Темная'],
+        ['Авто', 'Светлая', 'Тёмная'],
       );
     });
 

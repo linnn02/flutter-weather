@@ -66,7 +66,8 @@ class _MapScreenState extends State<MapScreen> {
                     color: isDark ? Colors.white : const Color(0xFF007AFF),
                     size: 20),
               ),
-              tooltip: 'Вернуться к текущему городу',
+              tooltip:
+                  l10n?.returnToCurrentCity ?? 'Вернуться к текущему городу',
               onPressed: () {
                 _mapController.move(center, 10);
                 // Clear selected point when returning to current location
@@ -254,8 +255,12 @@ class _MapScreenState extends State<MapScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Широта: ${point.latitude.toStringAsFixed(4)}, '
-                'Долгота: ${point.longitude.toStringAsFixed(4)}',
+                l10n?.coordinatesText(
+                      point.latitude.toStringAsFixed(4),
+                      point.longitude.toStringAsFixed(4),
+                    ) ??
+                    'Широта: ${point.latitude.toStringAsFixed(4)}, '
+                        'Долгота: ${point.longitude.toStringAsFixed(4)}',
                 style: TextStyle(
                   color: isDark ? Colors.white70 : Colors.black54,
                   fontSize: 14,
@@ -338,6 +343,7 @@ class _SelectedPointBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
@@ -373,7 +379,10 @@ class _SelectedPointBanner extends StatelessWidget {
               foregroundColor: const Color(0xFF007AFF),
               padding: const EdgeInsets.symmetric(horizontal: 8),
             ),
-            child: const Text('Погода', style: TextStyle(fontSize: 13)),
+            child: Text(
+              l10n?.weatherShort ?? 'Погода',
+              style: const TextStyle(fontSize: 13),
+            ),
           ),
           GestureDetector(
             onTap: onClear,
@@ -447,6 +456,7 @@ class _MapLegend extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
@@ -468,7 +478,7 @@ class _MapLegend extends StatelessWidget {
             const Icon(Icons.location_on, color: Color(0xFF007AFF), size: 16),
             const SizedBox(width: 4),
             Text(
-              'Текущий город',
+              l10n?.currentCityLegend ?? 'Текущий город',
               style: TextStyle(
                 fontSize: 12,
                 color: isDark ? Colors.white : Colors.black87,
@@ -480,7 +490,7 @@ class _MapLegend extends StatelessWidget {
             const Icon(Icons.location_on, color: Colors.grey, size: 16),
             const SizedBox(width: 4),
             Text(
-              'Избранные',
+              l10n?.favoritesLegend ?? 'Избранные',
               style: TextStyle(
                 fontSize: 12,
                 color: isDark ? Colors.white : Colors.black87,
@@ -492,7 +502,7 @@ class _MapLegend extends StatelessWidget {
             const Icon(Icons.place, color: Color(0xFFFF3B30), size: 16),
             const SizedBox(width: 4),
             Text(
-              'Выбранная точка',
+              l10n?.selectedPoint ?? 'Выбранная точка',
               style: TextStyle(
                 fontSize: 12,
                 color: isDark ? Colors.white : Colors.black87,

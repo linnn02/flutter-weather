@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/ui/features/auth/auth_view_model.dart';
 import 'package:weather_outfit_advisor/ui/core/widgets/ios_glass_card.dart';
 
@@ -50,6 +51,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<AuthViewModel>();
+    final l10n = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final scaffoldBg =
         isDark ? const Color(0xFF000000) : const Color(0xFFF2F2F7);
@@ -88,7 +90,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Создать аккаунт',
+                    l10n?.createAccount ?? 'Создать аккаунт',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: titleColor,
@@ -99,7 +101,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Заполните данные для создания профиля в Firebase',
+                    l10n?.registerSubtitle ??
+                        'Заполните данные для создания профиля в Firebase',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: subtextColor,
@@ -154,7 +157,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       children: [
                         // Name
                         Text(
-                          'ИМЯ',
+                          l10n?.nameLabel ?? 'ИМЯ',
                           style: TextStyle(
                             color: subtextColor,
                             fontSize: 11,
@@ -167,7 +170,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _nameController,
                           style: TextStyle(color: titleColor),
                           decoration: InputDecoration(
-                            hintText: 'Иван Иванов',
+                            hintText: l10n?.nameHint ?? 'Иван Иванов',
                             hintStyle: TextStyle(
                               color: subtextColor.withValues(alpha: 0.7),
                             ),
@@ -183,14 +186,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                           ),
                           validator: (v) => (v == null || v.trim().isEmpty)
-                              ? 'Введите имя'
+                              ? (l10n?.nameRequired ?? 'Введите имя')
                               : null,
                         ),
                         const SizedBox(height: 14),
 
                         // Email
                         Text(
-                          'EMAIL',
+                          l10n?.emailLabel ?? 'EMAIL',
                           style: TextStyle(
                             color: subtextColor,
                             fontSize: 11,
@@ -222,11 +225,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                           validator: (v) {
                             if (v == null || v.trim().isEmpty) {
-                              return 'Введите email';
+                              return l10n?.emailRequired ?? 'Введите email';
                             }
                             if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
                                 .hasMatch(v.trim())) {
-                              return 'Введите корректный email';
+                              return l10n?.emailInvalid ??
+                                  'Введите корректный email';
                             }
                             return null;
                           },
@@ -235,7 +239,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                         // Password
                         Text(
-                          'ПАРОЛЬ',
+                          l10n?.passwordLabel ?? 'ПАРОЛЬ',
                           style: TextStyle(
                             color: subtextColor,
                             fontSize: 11,
@@ -249,7 +253,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           obscureText: _obscurePassword,
                           style: TextStyle(color: titleColor),
                           decoration: InputDecoration(
-                            hintText: 'Минимум 6 символов',
+                            hintText:
+                                l10n?.passwordMinHint ?? 'Минимум 6 символов',
                             hintStyle: TextStyle(
                               color: subtextColor.withValues(alpha: 0.7),
                             ),
@@ -279,9 +284,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                           ),
                           validator: (v) {
-                            if (v == null || v.isEmpty) return 'Введите пароль';
+                            if (v == null || v.isEmpty) {
+                              return l10n?.passwordRequired ?? 'Введите пароль';
+                            }
                             if (v.length < 6) {
-                              return 'Пароль должен быть не менее 6 символов';
+                              return l10n?.passwordMinLength ??
+                                  'Пароль должен быть не менее 6 символов';
                             }
                             return null;
                           },
@@ -290,7 +298,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                         // Confirm Password
                         Text(
-                          'ПОДТВЕРЖДЕНИЕ ПАРОЛЯ',
+                          l10n?.confirmPasswordLabel ?? 'ПОДТВЕРЖДЕНИЕ ПАРОЛЯ',
                           style: TextStyle(
                             color: subtextColor,
                             fontSize: 11,
@@ -304,7 +312,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           obscureText: _obscureConfirm,
                           style: TextStyle(color: titleColor),
                           decoration: InputDecoration(
-                            hintText: 'Повторите пароль',
+                            hintText:
+                                l10n?.confirmPasswordHint ?? 'Повторите пароль',
                             hintStyle: TextStyle(
                               color: subtextColor.withValues(alpha: 0.7),
                             ),
@@ -335,10 +344,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                           validator: (v) {
                             if (v == null || v.isEmpty) {
-                              return 'Подтвердите пароль';
+                              return l10n?.confirmPasswordRequired ??
+                                  'Подтвердите пароль';
                             }
                             if (v != _passwordController.text) {
-                              return 'Пароли не совпадают';
+                              return l10n?.passwordsDoNotMatch ??
+                                  'Пароли не совпадают';
                             }
                             return null;
                           },
@@ -370,9 +381,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 strokeWidth: 2.5,
                               ),
                             )
-                          : const Text(
-                              'Создать аккаунт',
-                              style: TextStyle(
+                          : Text(
+                              l10n?.createAccount ?? 'Создать аккаунт',
+                              style: const TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -394,7 +405,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         child: Text(
-                          'или',
+                          l10n?.orDivider ?? 'или',
                           style: TextStyle(color: subtextColor, fontSize: 13),
                         ),
                       ),
@@ -451,7 +462,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                           const SizedBox(width: 10),
                           Text(
-                            'Войти с Google',
+                            l10n?.signInWithGoogle ?? 'Войти с Google',
                             style: TextStyle(
                               color: titleColor,
                               fontSize: 16,
@@ -469,7 +480,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Уже есть аккаунт?',
+                        l10n?.alreadyHaveAccount ?? 'Уже есть аккаунт?',
                         style: TextStyle(color: subtextColor, fontSize: 14),
                       ),
                       TextButton(
@@ -477,9 +488,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           vm.clearError();
                           context.pop();
                         },
-                        child: const Text(
-                          'Войти',
-                          style: TextStyle(
+                        child: Text(
+                          l10n?.loginButton ?? 'Войти',
+                          style: const TextStyle(
                             color: Color(0xFF007AFF),
                             fontWeight: FontWeight.w600,
                             fontSize: 14,

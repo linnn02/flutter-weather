@@ -1,13 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/ui/core/widgets/search_bar_widget.dart';
 import 'package:weather_outfit_advisor/ui/core/widgets/weather_details_row.dart';
 import 'package:weather_outfit_advisor/ui/core/widgets/outfit_preview_card.dart';
 import 'package:weather_outfit_advisor/domain/models/weather_model.dart';
 import 'package:weather_outfit_advisor/domain/use_cases/outfit_advisor_use_case.dart';
 
-Widget buildTestable(Widget child) {
+Widget buildTestable(Widget child, {Locale? locale}) {
   return MaterialApp(
+    locale: locale,
+    localizationsDelegates: locale == null
+        ? null
+        : const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+    supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: SingleChildScrollView(child: child),
     ),
@@ -108,6 +120,43 @@ void main() {
       for (final item in outfit.items.take(3)) {
         expect(find.text(item.emoji), findsOneWidget);
       }
+    });
+  });
+
+  group('Localization', () {
+    testWidgets('WeatherDetailsRow and OutfitPreviewCard render in en and kk',
+        (tester) async {
+      final enOutfit = OutfitAdvisorUseCase()
+          .getRecommendation(_testWeather, language: 'en');
+      await tester.pumpWidget(buildTestable(
+        Column(
+          children: [
+            WeatherDetailsRow(weather: _testWeather),
+            OutfitPreviewCard(outfit: enOutfit),
+          ],
+        ),
+        locale: const Locale('en'),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(find.text('WIND'), findsOneWidget);
+      expect(find.text('OUTFIT RECOMMENDATION'), findsOneWidget);
+
+      final kkOutfit = OutfitAdvisorUseCase()
+          .getRecommendation(_testWeather, language: 'kk');
+      await tester.pumpWidget(buildTestable(
+        Column(
+          children: [
+            WeatherDetailsRow(weather: _testWeather),
+            OutfitPreviewCard(outfit: kkOutfit),
+          ],
+        ),
+        locale: const Locale('kk'),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(find.text('ЖЕЛ'), findsOneWidget);
+      expect(find.text('КИІМ БОЙЫНША ҰСЫНЫС'), findsOneWidget);
     });
   });
 }

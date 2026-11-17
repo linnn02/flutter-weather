@@ -20,14 +20,16 @@ class LocalStorageService {
 
   // ─── Weather Cache ────────────────────────────────────────────────────────
 
+  String _langSuffix() => getLanguage();
+
   Future<void> cacheWeather(String cityName, Map<String, dynamic> data) async {
-    final key = '${_weatherCacheKey}_$cityName';
+    final key = '${_weatherCacheKey}_${cityName}_${_langSuffix()}';
     await _prefs.setString(key, jsonEncode(data));
     await _prefs.setInt('${key}_time', DateTime.now().millisecondsSinceEpoch);
   }
 
   Map<String, dynamic>? getCachedWeather(String cityName) {
-    final key = '${_weatherCacheKey}_$cityName';
+    final key = '${_weatherCacheKey}_${cityName}_${_langSuffix()}';
     final raw = _prefs.getString(key);
     if (raw == null) return null;
     return jsonDecode(raw) as Map<String, dynamic>;
@@ -35,7 +37,7 @@ class LocalStorageService {
 
   bool isCacheValid(String cityName,
       {Duration maxAge = const Duration(minutes: 30)}) {
-    final key = '${_weatherCacheKey}_$cityName';
+    final key = '${_weatherCacheKey}_${cityName}_${_langSuffix()}';
     final time = _prefs.getInt('${key}_time');
     if (time == null) return false;
     final age = DateTime.now().millisecondsSinceEpoch - time;
@@ -44,12 +46,12 @@ class LocalStorageService {
 
   Future<void> cacheForecast(
       String cityName, List<Map<String, dynamic>> data) async {
-    final key = '${_forecastCacheKey}_$cityName';
+    final key = '${_forecastCacheKey}_${cityName}_${_langSuffix()}';
     await _prefs.setString(key, jsonEncode(data));
   }
 
   List<Map<String, dynamic>>? getCachedForecast(String cityName) {
-    final key = '${_forecastCacheKey}_$cityName';
+    final key = '${_forecastCacheKey}_${cityName}_${_langSuffix()}';
     final raw = _prefs.getString(key);
     if (raw == null) return null;
     final list = jsonDecode(raw) as List<dynamic>;

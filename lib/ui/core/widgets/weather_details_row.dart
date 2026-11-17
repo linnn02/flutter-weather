@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/domain/models/weather_model.dart';
 import 'package:weather_outfit_advisor/ui/core/widgets/ios_glass_card.dart';
 
@@ -10,6 +11,14 @@ class WeatherDetailsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final windStr = weather.windSpeed.toStringAsFixed(1);
+    final gustStr = (weather.windSpeed * 1.3).toStringAsFixed(1);
+    final dewPointStr = (weather.temperature - ((100 - weather.humidity) / 5))
+        .round()
+        .toString();
+    final distStr = (weather.visibility / 1000).toStringAsFixed(1);
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -18,20 +27,19 @@ class WeatherDetailsRow extends StatelessWidget {
             Expanded(
               child: _IosMetricTile(
                 icon: Icons.air,
-                label: 'ВЕТЕР',
-                value: '${weather.windSpeed.toStringAsFixed(1)} м/с',
-                subtext:
-                    'Порывы до ${(weather.windSpeed * 1.3).toStringAsFixed(1)} м/с',
+                label: l10n?.windLabel ?? 'ВЕТЕР',
+                value: l10n?.windUnit(windStr) ?? '$windStr м/с',
+                subtext: l10n?.windGusts(gustStr) ?? 'Порывы до $gustStr м/с',
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: _IosMetricTile(
                 icon: Icons.water_drop,
-                label: 'ВЛАЖНОСТЬ',
+                label: l10n?.humidityLabel ?? 'ВЛАЖНОСТЬ',
                 value: '${weather.humidity}%',
-                subtext:
-                    'Точка росы сейчас ${(weather.temperature - ((100 - weather.humidity) / 5)).round()}°',
+                subtext: l10n?.dewPoint(dewPointStr) ??
+                    'Точка росы сейчас $dewPointStr°',
               ),
             ),
           ],
@@ -42,20 +50,21 @@ class WeatherDetailsRow extends StatelessWidget {
             Expanded(
               child: _IosMetricTile(
                 icon: Icons.visibility,
-                label: 'ВИДИМОСТЬ',
-                value: '${(weather.visibility / 1000).toStringAsFixed(1)} км',
+                label: l10n?.visibilityLabel ?? 'ВИДИМОСТЬ',
+                value: l10n?.visibilityUnit(distStr) ?? '$distStr км',
                 subtext: weather.visibility >= 10000
-                    ? 'Идеальная видимость'
-                    : 'Умеренная видимость',
+                    ? (l10n?.visibilityIdeal ?? 'Идеальная видимость')
+                    : (l10n?.visibilityModerate ?? 'Умеренная видимость'),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: _IosMetricTile(
                 icon: Icons.speed,
-                label: 'ДАВЛЕНИЕ',
-                value: '${weather.pressure} гПа',
-                subtext: 'Нормальное давление',
+                label: l10n?.pressureLabel ?? 'ДАВЛЕНИЕ',
+                value: l10n?.pressureUnit(weather.pressure.toString()) ??
+                    '${weather.pressure} гПа',
+                subtext: l10n?.pressureNormal ?? 'Нормальное давление',
               ),
             ),
           ],

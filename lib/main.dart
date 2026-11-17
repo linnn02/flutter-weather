@@ -117,10 +117,13 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
   late final FavoritesViewModel _favoritesViewModel;
 
   late final GoRouter _router;
+  late String _lastLanguage;
 
   @override
   void initState() {
     super.initState();
+
+    _lastLanguage = widget.localStorageService.getLanguage();
 
     _authService = AuthService();
     _firestoreService = FirestoreService();
@@ -161,6 +164,7 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
     _homeViewModel = HomeViewModel(
       weatherRepository: _weatherRepository,
       locationService: locationService,
+      language: _lastLanguage,
     );
 
     _forecastViewModel = ForecastViewModel(
@@ -192,7 +196,23 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
   }
 
   void _handleSettingsChange() {
-    _weatherRepository.setLanguage(_settingsViewModel.language);
+    final newLang = _settingsViewModel.language;
+    if (newLang != _lastLanguage) {
+      _lastLanguage = newLang;
+      _weatherRepository.setLanguage(newLang);
+      _homeViewModel.setLanguage(newLang);
+      final currentWeather = _homeViewModel.weather;
+      if (currentWeather != null) {
+        unawaited(_homeViewModel.loadWeatherByCoords(
+          currentWeather.latitude,
+          currentWeather.longitude,
+        ));
+        unawaited(_forecastViewModel.loadForecastForWeather(currentWeather));
+      }
+      if (_favoritesViewModel.favorites.isNotEmpty) {
+        unawaited(_favoritesViewModel.loadFavorites());
+      }
+    }
   }
 
   @override

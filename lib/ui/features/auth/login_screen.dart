@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/ui/features/auth/auth_view_model.dart';
 import 'package:weather_outfit_advisor/ui/core/widgets/ios_glass_card.dart';
 
@@ -42,6 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<AuthViewModel>();
+    final l10n = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final scaffoldBg =
         isDark ? const Color(0xFF000000) : const Color(0xFFF2F2F7);
@@ -107,7 +109,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Войдите, чтобы синхронизировать города и настройки',
+                    l10n?.loginSubtitle ??
+                        'Войдите, чтобы синхронизировать города и настройки',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: subtextColor,
@@ -162,7 +165,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         // Email Field
                         Text(
-                          'EMAIL',
+                          l10n?.emailLabel ?? 'EMAIL',
                           style: TextStyle(
                             color: subtextColor,
                             fontSize: 11,
@@ -197,11 +200,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
-                              return 'Введите email';
+                              return l10n?.emailRequired ?? 'Введите email';
                             }
                             if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
                                 .hasMatch(value.trim())) {
-                              return 'Введите корректный email';
+                              return l10n?.emailInvalid ??
+                                  'Введите корректный email';
                             }
                             return null;
                           },
@@ -210,7 +214,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                         // Password Field
                         Text(
-                          'ПАРОЛЬ',
+                          l10n?.passwordLabel ?? 'ПАРОЛЬ',
                           style: TextStyle(
                             color: subtextColor,
                             fontSize: 11,
@@ -258,10 +262,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Введите пароль';
+                              return l10n?.passwordRequired ?? 'Введите пароль';
                             }
                             if (value.length < 6) {
-                              return 'Пароль должен быть не менее 6 символов';
+                              return l10n?.passwordMinLength ??
+                                  'Пароль должен быть не менее 6 символов';
                             }
                             return null;
                           },
@@ -293,9 +298,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 strokeWidth: 2.5,
                               ),
                             )
-                          : const Text(
-                              'Войти',
-                              style: TextStyle(
+                          : Text(
+                              l10n?.loginButton ?? 'Войти',
+                              style: const TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -317,7 +322,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         child: Text(
-                          'или',
+                          l10n?.orDivider ?? 'или',
                           style: TextStyle(color: subtextColor, fontSize: 13),
                         ),
                       ),
@@ -375,7 +380,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(width: 10),
                           Text(
-                            'Войти с Google',
+                            l10n?.signInWithGoogle ?? 'Войти с Google',
                             style: TextStyle(
                               color: titleColor,
                               fontSize: 16,
@@ -393,7 +398,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Нет аккаунта?',
+                        l10n?.noAccount ?? 'Нет аккаунта?',
                         style: TextStyle(color: subtextColor, fontSize: 14),
                       ),
                       TextButton(
@@ -401,9 +406,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           vm.clearError();
                           context.push('/register');
                         },
-                        child: const Text(
-                          'Зарегистрироваться',
-                          style: TextStyle(
+                        child: Text(
+                          l10n?.registerButton ?? 'Зарегистрироваться',
+                          style: const TextStyle(
                             color: Color(0xFF007AFF),
                             fontWeight: FontWeight.w600,
                             fontSize: 14,

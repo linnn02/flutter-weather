@@ -115,5 +115,17 @@ void main() {
       final outfit = useCase.getRecommendation(makeWeather(temp: 20));
       expect(outfit.summary, isNotEmpty);
     });
+
+    test('supports en and kk localization', () {
+      final weather = makeWeather(temp: 15, condition: 'Rain');
+      final enOutfit = useCase.getRecommendation(weather, language: 'en');
+      final kkOutfit = useCase.getRecommendation(weather, language: 'kk');
+
+      expect(enOutfit.summary, 'Rainy — take an umbrella!');
+      expect(enOutfit.items.any((i) => i.name == 'Umbrella'), isTrue);
+
+      expect(kkOutfit.summary, 'Жаңбыр — қолшатыр алыңыз!');
+      expect(kkOutfit.items.any((i) => i.name == 'Қолшатыр'), isTrue);
+    });
   });
 }

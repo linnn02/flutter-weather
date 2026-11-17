@@ -10,12 +10,130 @@
   "searchHint": "Поиск города...",
   "refreshWeather": "Обновить погоду",
   "offlineMode": "Автономный режим (показаны кэшированные данные)",
+  "offlineModeBanner": "Автономный режим — сохраненные данные",
+  "errorLoadingWeather": "Ошибка загрузки погоды",
+  "retry": "Повторить",
+  "todayConditionSummary": "Сегодня ожидается {desc}, температура до {temp}.",
+  "@todayConditionSummary": {
+    "placeholders": {
+      "desc": {"type": "String"},
+      "temp": {"type": "String"}
+    }
+  },
+  "currentLocation": "Текущее место",
+  "tempMaxShort": "Макс.: {temp}",
+  "@tempMaxShort": {
+    "placeholders": {
+      "temp": {"type": "String"}
+    }
+  },
+  "tempMinShort": "Мин.: {temp}",
+  "@tempMinShort": {
+    "placeholders": {
+      "temp": {"type": "String"}
+    }
+  },
+  "windLabel": "ВЕТЕР",
+  "windUnit": "{speed} м/с",
+  "@windUnit": {
+    "placeholders": {
+      "speed": {"type": "String"}
+    }
+  },
+  "windGusts": "Порывы до {speed} м/с",
+  "@windGusts": {
+    "placeholders": {
+      "speed": {"type": "String"}
+    }
+  },
+  "humidityLabel": "ВЛАЖНОСТЬ",
+  "dewPoint": "Точка росы сейчас {temp}°",
+  "@dewPoint": {
+    "placeholders": {
+      "temp": {"type": "String"}
+    }
+  },
+  "visibilityLabel": "ВИДИМОСТЬ",
+  "visibilityUnit": "{distance} км",
+  "@visibilityUnit": {
+    "placeholders": {
+      "distance": {"type": "String"}
+    }
+  },
+  "visibilityIdeal": "Идеальная видимость",
+  "visibilityModerate": "Умеренная видимость",
+  "pressureLabel": "ДАВЛЕНИЕ",
+  "pressureUnit": "{pressure} гПа",
+  "@pressureUnit": {
+    "placeholders": {
+      "pressure": {"type": "String"}
+    }
+  },
+  "pressureNormal": "Нормальное давление",
+  "nowLabel": "Сейчас",
+  "stableWeatherSummary": "В течение дня ожидается стабильная погода.",
+  "fiveDayForecast": "ПРОГНОЗ НА 5 ДНЕЙ",
+  "todayLabel": "Сегодня",
+  "hourlyChartSummary": "Почасовой график температуры и вероятности осадков на 24 часа.",
+  "outfitCardTitle": "РЕКОМЕНДАЦИЯ ПО ОДЕЖДЕ",
+  "moreDetails": "Подробнее",
+  "moreItemsHint": "+{count} ещё предмета — нажмите для полного списка",
+  "@moreItemsHint": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "loadWeatherFirst": "Загрузите погоду на главном экране",
+  "whatToWearToday": "Что надеть сегодня?",
+  "tipsOfTheDay": "СОВЕТЫ ДНЯ",
+  "outfitCatHot": "🔥 ЖАРКАЯ ПОГОДА",
+  "outfitCatWarm": "☀️ ТЕПЛАЯ ПОГОДА",
+  "outfitCatMild": "🌤️ КОМФОРТНО",
+  "outfitCatCool": "🌬️ ПРОХЛАДНО",
+  "outfitCatCold": "❄️ МОРОЗНО",
+  "outfitCatVeryCold": "🥶 СИЛЬНЫЙ МОРОЗ",
+  "outfitCatRainy": "🌧️ ДОЖДЛИВО",
+  "outfitCatSnowy": "🌨️ СНЕГОПАД",
+  "outfitCatStormy": "⛈️ ШТОРМ / ГРОЗА",
+  "returnToCurrentCity": "Вернуться к текущему городу",
+  "coordinatesText": "Широта: {lat}, Долгота: {lon}",
+  "@coordinatesText": {
+    "placeholders": {
+      "lat": {"type": "String"},
+      "lon": {"type": "String"}
+    }
+  },
+  "weatherShort": "Погода",
+  "currentCityLegend": "Текущий город",
+  "favoritesLegend": "Избранные",
+  "cityRemoved": "{city} удален из списка",
+  "@cityRemoved": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
+  "loading": "Загрузка...",
+  "maxMinTemp": "Макс.: {max}, Мин.: {min}",
+  "@maxMinTemp": {
+    "placeholders": {
+      "max": {"type": "String"},
+      "min": {"type": "String"}
+    }
+  },
+  "cityNameHint": "Название города...",
   "language": "Язык интерфейса",
   "russian": "Русский",
   "kazakh": "Қазақша",
   "english": "English",
   "settingsTitle": "Настройки",
+  "profileAndSync": "ПРОФИЛЬ И СИНХРОНИЗАЦИЯ",
+  "userDefaultName": "Пользователь",
+  "guestMode": "Гостевой режим",
+  "logout": "Выйти",
+  "logoutTitle": "Выход из аккаунта",
+  "logoutConfirm": "Вы уверены, что хотите выйти? Локальные данные сохранятся.",
   "themeTitle": "ОФОРМЛЕНИЕ",
+  "appTheme": "Тема приложения",
   "themeLight": "Светлая",
   "themeAuto": "Авто",
   "themeDark": "Тёмная",
@@ -25,6 +143,10 @@
   "dailyAdvice": "Ежедневный совет",
   "notificationTime": "Время уведомления",
   "aboutTitle": "О ПРИЛОЖЕНИИ",
+  "appLabel": "Приложение",
+  "versionLabel": "Версия",
+  "weatherServerLabel": "Метеосервер",
+  "cartographyLabel": "Картография",
   "systemServices": "СИСТЕМНЫЕ СЕРВИСЫ",
   "gpsStatus": "Статус GPS модуля",
   "gpsActive": "Активен",
@@ -32,14 +154,39 @@
   "deviceModel": "Устройство",
   "vibrationTest": "Тест виброотклика",
   "checkButton": "Проверить",
+  "crashlyticsTestButton": "Тест отчёта Crashlytics",
+  "crashlyticsTestSent": "Отчёт об ошибке отправлен в Firebase Crashlytics",
   "emptyCities": "Список городов пуст",
   "addCity": "Добавить город",
   "cancel": "Отмена",
   "add": "Добавить",
   "loadWeather": "Загрузить погоду",
-  "selectedPoint": "Выбранная точка"
-  ,"detailedForecast": "Подробный прогноз"
-  ,"chooseCity": "Выберите город на главном экране"
-  ,"outfitRecommendations": "Рекомендации по одежде"
-  ,"citiesTitle": "Избранные города"
+  "selectedPoint": "Выбранная точка",
+  "detailedForecast": "Подробный прогноз",
+  "chooseCity": "Выберите город на главном экране",
+  "outfitRecommendations": "Рекомендации по одежде",
+  "citiesTitle": "Избранные города",
+  "loginSubtitle": "Войдите, чтобы синхронизировать города и настройки",
+  "emailLabel": "EMAIL",
+  "emailRequired": "Введите email",
+  "emailInvalid": "Введите корректный email",
+  "passwordLabel": "ПАРОЛЬ",
+  "passwordRequired": "Введите пароль",
+  "passwordMinLength": "Пароль должен быть не менее 6 символов",
+  "loginButton": "Войти",
+  "orDivider": "или",
+  "signInWithGoogle": "Войти с Google",
+  "noAccount": "Нет аккаунта?",
+  "registerButton": "Зарегистрироваться",
+  "createAccount": "Создать аккаунт",
+  "registerSubtitle": "Заполните данные для создания профиля в Firebase",
+  "nameLabel": "ИМЯ",
+  "nameHint": "Иван Иванов",
+  "nameRequired": "Введите имя",
+  "passwordMinHint": "Минимум 6 символов",
+  "confirmPasswordLabel": "ПОДТВЕРЖДЕНИЕ ПАРОЛЯ",
+  "confirmPasswordHint": "Повторите пароль",
+  "confirmPasswordRequired": "Подтвердите пароль",
+  "passwordsDoNotMatch": "Пароли не совпадают",
+  "alreadyHaveAccount": "Уже есть аккаунт?"
 }

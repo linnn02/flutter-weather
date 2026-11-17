@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/domain/models/forecast_model.dart';
 import 'package:weather_outfit_advisor/ui/core/widgets/ios_glass_card.dart';
 import 'package:weather_outfit_advisor/ui/features/settings/view_models/settings_view_model.dart';
@@ -19,6 +20,9 @@ class IosDailyForecastCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (daily.isEmpty) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
+    final langCode = Localizations.maybeLocaleOf(context)?.languageCode ?? 'ru';
+    final dateLocale = DateFormat.localeExists(langCode) ? langCode : 'en';
 
     // Find global min and max across all days to normalize horizontal gradient bars
     double globalMin =
@@ -41,7 +45,7 @@ class IosDailyForecastCard extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                'ПРОГНОЗ НА 5 ДНЕЙ',
+                l10n?.fiveDayForecast ?? 'ПРОГНОЗ НА 5 ДНЕЙ',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.65),
                   fontSize: 11.5,
@@ -63,8 +67,8 @@ class IosDailyForecastCard extends StatelessWidget {
             final item = entry.value;
             final isToday = idx == 0;
             final dayTitle = isToday
-                ? 'Сегодня'
-                : DateFormat('EEE', 'ru').format(item.date).toUpperCase();
+                ? (l10n?.todayLabel ?? 'Сегодня')
+                : DateFormat('EEE', dateLocale).format(item.date).toUpperCase();
 
             // Calculate range bar offsets (0.0 to 1.0)
             final leftPercent =

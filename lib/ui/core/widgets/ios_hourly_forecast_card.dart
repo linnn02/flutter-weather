@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/domain/models/forecast_model.dart';
 import 'package:weather_outfit_advisor/ui/core/widgets/ios_glass_card.dart';
 import 'package:weather_outfit_advisor/ui/features/settings/view_models/settings_view_model.dart';
@@ -12,16 +13,17 @@ class IosHourlyForecastCard extends StatelessWidget {
     super.key,
     required this.hourly,
     required this.settings,
-    this.conditionSummary = 'В течение дня ожидается стабильная погода.',
+    this.conditionSummary,
   });
 
   final List<HourlyForecastModel> hourly;
   final SettingsViewModel settings;
-  final String conditionSummary;
+  final String? conditionSummary;
 
   @override
   Widget build(BuildContext context) {
     if (hourly.isEmpty) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
 
     return IosGlassCard(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
@@ -30,7 +32,9 @@ class IosHourlyForecastCard extends StatelessWidget {
         children: [
           // Header summary text as in iOS Weather
           Text(
-            conditionSummary,
+            conditionSummary ??
+                (l10n?.stableWeatherSummary ??
+                    'В течение дня ожидается стабильная погода.'),
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.9),
               fontSize: 13.5,
@@ -65,8 +69,9 @@ class IosHourlyForecastCard extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final item = hourly[index];
                   final isNow = index == 0;
-                  final timeLabel =
-                      isNow ? 'Сейчас' : DateFormat('HH').format(item.dateTime);
+                  final timeLabel = isNow
+                      ? (l10n?.nowLabel ?? 'Сейчас')
+                      : DateFormat('HH').format(item.dateTime);
 
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

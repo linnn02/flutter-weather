@@ -121,7 +121,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
                         IosHourlyForecastCard(
                           hourly: vm.hourlyForecast,
                           settings: settings,
-                          conditionSummary:
+                          conditionSummary: l10n?.hourlyChartSummary ??
                               'Почасовой график температуры и вероятности осадков на 24 часа.',
                         ),
                         const SizedBox(height: 14),

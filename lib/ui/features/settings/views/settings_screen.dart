@@ -101,7 +101,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _IosSectionHeader('ПРОФИЛЬ И СИНХРОНИЗАЦИЯ',
+                    _IosSectionHeader(
+                        l10n?.profileAndSync ?? 'ПРОФИЛЬ И СИНХРОНИЗАЦИЯ',
                         color: sectionTitleColor),
                     IosGlassCard(
                       padding: const EdgeInsets.all(14),
@@ -147,7 +148,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                     Text(
                                       authVm.displayName?.isNotEmpty == true
                                           ? authVm.displayName!
-                                          : 'Пользователь',
+                                          : (l10n?.userDefaultName ??
+                                              'Пользователь'),
                                       style: TextStyle(
                                         color: rowTextColor,
                                         fontSize: 16,
@@ -157,7 +159,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                     const SizedBox(height: 2),
                                     Text(
                                       authVm.currentUser?.email ??
-                                          'Гостевой режим',
+                                          (l10n?.guestMode ?? 'Гостевой режим'),
                                       style: TextStyle(
                                         color: rowSubtextColor,
                                         fontSize: 13,
@@ -172,19 +174,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   color: Color(0xFFFF3B30),
                                   size: 22,
                                 ),
-                                tooltip: 'Выйти',
+                                tooltip: l10n?.logout ?? 'Выйти',
                                 onPressed: () async {
                                   final confirm = await showDialog<bool>(
                                     context: context,
                                     builder: (ctx) => AlertDialog(
-                                      title: const Text('Выход из аккаунта'),
-                                      content: const Text(
+                                      title: Text(l10n?.logoutTitle ??
+                                          'Выход из аккаунта'),
+                                      content: Text(l10n?.logoutConfirm ??
                                           'Вы уверены, что хотите выйти? Локальные данные сохранятся.'),
                                       actions: [
                                         TextButton(
                                           onPressed: () =>
                                               Navigator.pop(ctx, false),
-                                          child: const Text('Отмена'),
+                                          child: Text(l10n?.cancel ?? 'Отмена'),
                                         ),
                                         ElevatedButton(
                                           style: ElevatedButton.styleFrom(
@@ -194,7 +197,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                           ),
                                           onPressed: () =>
                                               Navigator.pop(ctx, true),
-                                          child: const Text('Выйти'),
+                                          child: Text(l10n?.logout ?? 'Выйти'),
                                         ),
                                       ],
                                     ),
@@ -294,7 +297,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       color: Color(0xFF007AFF), size: 22),
                                   const SizedBox(width: 12),
                                   Text(
-                                    'Тема приложения',
+                                    l10n?.appTheme ?? 'Тема приложения',
                                     style: TextStyle(
                                       color: rowTextColor,
                                       fontSize: 16,
@@ -318,19 +321,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   DropdownMenuItem(
                                     key: const ValueKey('theme_system'),
                                     value: ThemeMode.system,
-                                    child: Text('Авто',
+                                    child: Text(l10n?.themeAuto ?? 'Авто',
                                         style: TextStyle(color: rowTextColor)),
                                   ),
                                   DropdownMenuItem(
                                     key: const ValueKey('theme_light'),
                                     value: ThemeMode.light,
-                                    child: Text('Светлая',
+                                    child: Text(l10n?.themeLight ?? 'Светлая',
                                         style: TextStyle(color: rowTextColor)),
                                   ),
                                   DropdownMenuItem(
                                     key: const ValueKey('theme_dark'),
                                     value: ThemeMode.dark,
-                                    child: Text('Темная',
+                                    child: Text(l10n?.themeDark ?? 'Тёмная',
                                         style: TextStyle(color: rowTextColor)),
                                   ),
                                 ],
@@ -528,22 +531,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: Column(
                         children: [
                           _buildIosInfoRow(
-                              'Приложение',
+                              l10n?.appLabel ?? 'Приложение',
                               'Weather & Outfit Advisor ($platformName)',
                               rowTextColor,
                               rowSubtextColor),
                           Divider(color: dividerColor, height: 16),
-                          _buildIosInfoRow('Версия', '1.0.0 (Build 1)',
-                              rowTextColor, rowSubtextColor),
+                          _buildIosInfoRow(l10n?.versionLabel ?? 'Версия',
+                              '1.0.0 (Build 1)', rowTextColor, rowSubtextColor),
                           Divider(color: dividerColor, height: 16),
                           _buildIosInfoRow(
-                              'Метеосервер',
+                              l10n?.weatherServerLabel ?? 'Метеосервер',
                               'OpenWeatherMap API 2.5',
                               rowTextColor,
                               rowSubtextColor),
                           Divider(color: dividerColor, height: 16),
                           _buildIosInfoRow(
-                              'Картография',
+                              l10n?.cartographyLabel ?? 'Картография',
                               'OpenStreetMap / flutter_map',
                               rowTextColor,
                               rowSubtextColor),
@@ -622,9 +625,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   child: TextButton.icon(
                                     icon: const Icon(Icons.bug_report_outlined,
                                         size: 16, color: Colors.redAccent),
-                                    label: const Text(
-                                      'Тест отчёта Crashlytics',
-                                      style: TextStyle(
+                                    label: Text(
+                                      l10n?.crashlyticsTestButton ??
+                                          'Тест отчёта Crashlytics',
+                                      style: const TextStyle(
                                           color: Colors.redAccent,
                                           fontSize: 13),
                                     ),
@@ -643,10 +647,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       );
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
-                                        const SnackBar(
-                                          content: Text(
+                                        SnackBar(
+                                          content: Text(l10n
+                                                  ?.crashlyticsTestSent ??
                                               'Отчёт об ошибке отправлен в Firebase Crashlytics'),
-                                          duration: Duration(seconds: 3),
+                                          duration: const Duration(seconds: 3),
                                         ),
                                       );
                                     },
@@ -696,11 +701,16 @@ Widget _buildIosInfoRow(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
       Text(label, style: TextStyle(color: textColor, fontSize: 15)),
-      Text(
-        value,
-        style: TextStyle(
-          color: subtextColor,
-          fontSize: 14,
+      const SizedBox(width: 12),
+      Flexible(
+        child: Text(
+          value,
+          textAlign: TextAlign.end,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: subtextColor,
+            fontSize: 14,
+          ),
         ),
       ),
     ],

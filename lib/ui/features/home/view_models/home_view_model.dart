@@ -15,8 +15,24 @@ class HomeViewModel extends ChangeNotifier {
   HomeViewModel({
     required WeatherRepository weatherRepository,
     required LocationService locationService,
+    String language = 'ru',
   })  : _weatherRepository = weatherRepository,
-        _locationService = locationService;
+        _locationService = locationService,
+        _language = language;
+
+  String _language;
+
+  void setLanguage(String language) {
+    if (_language == language) return;
+    _language = language;
+    if (_weather != null) {
+      _outfit = _outfitAdvisor.getRecommendation(
+        _weather!,
+        language: _language,
+      );
+      notifyListeners();
+    }
+  }
 
   HomeState _state = HomeState.initial;
   HomeState get state => _state;
@@ -57,7 +73,10 @@ class HomeViewModel extends ChangeNotifier {
         }
 
         _weather = weatherModel;
-        _outfit = _outfitAdvisor.getRecommendation(_weather!);
+        _outfit = _outfitAdvisor.getRecommendation(
+          _weather!,
+          language: _language,
+        );
         _setState(HomeState.success);
       } else {
         // На десктопе Windows GPS датчик обычно отсутствует.
@@ -92,7 +111,10 @@ class HomeViewModel extends ChangeNotifier {
       }
 
       _weather = weatherModel;
-      _outfit = _outfitAdvisor.getRecommendation(_weather!);
+      _outfit = _outfitAdvisor.getRecommendation(
+        _weather!,
+        language: _language,
+      );
       _setState(HomeState.success);
     } catch (e) {
       _tryLoadCached();
@@ -108,14 +130,20 @@ class HomeViewModel extends ChangeNotifier {
 
     try {
       _weather = await _weatherRepository.getCurrentWeather(_searchCity);
-      _outfit = _outfitAdvisor.getRecommendation(_weather!);
+      _outfit = _outfitAdvisor.getRecommendation(
+        _weather!,
+        language: _language,
+      );
       _setState(HomeState.success);
     } catch (e) {
       // Try offline cache
       final cached = _weatherRepository.getLastCachedWeather();
       if (cached != null) {
         _weather = cached;
-        _outfit = _outfitAdvisor.getRecommendation(_weather!);
+        _outfit = _outfitAdvisor.getRecommendation(
+          _weather!,
+          language: _language,
+        );
         _setState(HomeState.offline);
       } else {
         _errorMessage = e.toString().replaceFirst('Exception: ', '');
@@ -128,7 +156,10 @@ class HomeViewModel extends ChangeNotifier {
     final cached = _weatherRepository.getLastCachedWeather();
     if (cached != null) {
       _weather = cached;
-      _outfit = _outfitAdvisor.getRecommendation(_weather!);
+      _outfit = _outfitAdvisor.getRecommendation(
+        _weather!,
+        language: _language,
+      );
       _setState(HomeState.offline);
     } else {
       _setState(HomeState.error);

@@ -58,13 +58,16 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    l10n?.citiesTitle ?? 'Избранные города',
-                    style: TextStyle(
-                      color: titleColor,
-                      fontSize: 34,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: -0.5,
+                  Expanded(
+                    child: Text(
+                      l10n?.citiesTitle ?? 'Избранные города',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: titleColor,
+                        fontSize: 34,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: -0.5,
+                      ),
                     ),
                   ),
                   IconButton(
@@ -96,7 +99,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              'Список городов пуст',
+                              l10n?.emptyCities ?? 'Список городов пуст',
                               style: TextStyle(
                                 fontSize: 17,
                                 color: subtextColor,
@@ -106,7 +109,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             const SizedBox(height: 12),
                             ElevatedButton.icon(
                               icon: const Icon(Icons.add, size: 18),
-                              label: const Text('Добавить город'),
+                              label: Text(l10n?.addCity ?? 'Добавить город'),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: isDark
                                     ? const Color(0xFF2C74B3)
@@ -163,9 +166,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                 vm.removeFavorite(city);
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: Text('$city удален из списка'),
+                                    content: Text(l10n?.cityRemoved(city) ??
+                                        '$city удален из списка'),
                                     action: SnackBarAction(
-                                      label: 'Отмена',
+                                      label: l10n?.cancel ?? 'Отмена',
                                       onPressed: () => vm.addFavorite(city),
                                     ),
                                   ),
@@ -236,7 +240,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                                     weather != null
                                                         ? weather
                                                             .weatherDescription
-                                                        : 'Загрузка...',
+                                                        : (l10n?.loading ??
+                                                            'Загрузка...'),
                                                     style: TextStyle(
                                                       color: Colors.white
                                                           .withValues(
@@ -250,7 +255,13 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                               ),
                                               if (weather != null)
                                                 Text(
-                                                  'Макс.: ${settings.formatTemp(weather.tempMax)}, Мин.: ${settings.formatTemp(weather.tempMin)}',
+                                                  l10n?.maxMinTemp(
+                                                        settings.formatTemp(
+                                                            weather.tempMax),
+                                                        settings.formatTemp(
+                                                            weather.tempMin),
+                                                      ) ??
+                                                      'Макс.: ${settings.formatTemp(weather.tempMax)}, Мин.: ${settings.formatTemp(weather.tempMin)}',
                                                   style: TextStyle(
                                                     color: Colors.white
                                                         .withValues(
@@ -317,7 +328,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           style: TextStyle(color: isDark ? Colors.white : Colors.black),
           cursorColor: isDark ? Colors.white : const Color(0xFF007AFF),
           decoration: InputDecoration(
-            hintText: 'Название города...',
+            hintText:
+                AppLocalizations.of(ctx)?.cityNameHint ?? 'Название города...',
             hintStyle: TextStyle(
               color: isDark
                   ? Colors.white.withValues(alpha: 0.5)
@@ -345,7 +357,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: Text(
-              'Отмена',
+              AppLocalizations.of(ctx)?.cancel ?? 'Отмена',
               style: TextStyle(
                 color: isDark
                     ? Colors.white.withValues(alpha: 0.7)

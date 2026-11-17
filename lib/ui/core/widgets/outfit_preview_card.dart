@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/domain/use_cases/outfit_advisor_use_case.dart';
 import 'package:weather_outfit_advisor/ui/core/widgets/ios_glass_card.dart';
 
@@ -11,6 +12,7 @@ class OutfitPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final topItems = outfit.items.take(3).toList();
 
     return GestureDetector(
@@ -30,7 +32,7 @@ class OutfitPreviewCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  'РЕКОМЕНДАЦИЯ ПО ОДЕЖДЕ',
+                  l10n?.outfitCardTitle ?? 'РЕКОМЕНДАЦИЯ ПО ОДЕЖДЕ',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.65),
                     fontSize: 11.5,
@@ -40,7 +42,7 @@ class OutfitPreviewCard extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  'Подробнее',
+                  l10n?.moreDetails ?? 'Подробнее',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
                     fontSize: 12,
@@ -106,7 +108,8 @@ class OutfitPreviewCard extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 10),
                 child: Center(
                   child: Text(
-                    '+${outfit.items.length - 3} ещё предмета — нажмите для полного списка',
+                    l10n?.moreItemsHint(outfit.items.length - 3) ??
+                        '+${outfit.items.length - 3} ещё предмета — нажмите для полного списка',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.65),
                       fontSize: 11.5,
