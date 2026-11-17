@@ -84,11 +84,26 @@ void main() {
       await tester.tap(find.text('Опции'));
       await tester.pump(const Duration(seconds: 1));
 
-      await tester.tap(find.byType(DropdownButton<ThemeMode>));
-      await tester.pump();
-      expect(find.byKey(const ValueKey('theme_light')), findsOneWidget);
-      expect(find.byKey(const ValueKey('theme_dark')), findsOneWidget);
-      expect(find.byKey(const ValueKey('theme_system')), findsOneWidget);
+      final themeSelector = tester.widget<DropdownButton<ThemeMode>>(
+        find.byType(DropdownButton<ThemeMode>),
+      );
+      final themeItems = themeSelector.items!;
+      expect(
+        themeItems.map((item) => item.value),
+        [ThemeMode.system, ThemeMode.light, ThemeMode.dark],
+      );
+      expect(
+        themeItems.map((item) => item.key),
+        [
+          const ValueKey('theme_system'),
+          const ValueKey('theme_light'),
+          const ValueKey('theme_dark'),
+        ],
+      );
+      expect(
+        themeItems.map((item) => (item.child as Text).data),
+        ['Авто', 'Светлая', 'Темная'],
+      );
     });
 
     testWidgets('Can toggle dark theme', (tester) async {
@@ -140,8 +155,16 @@ void main() {
       );
       await tester.pump(const Duration(seconds: 1));
 
-      expect(find.text('Добавить город'), findsOneWidget);
-      expect(find.byType(AlertDialog), findsOneWidget);
+      final dialog = find.byKey(const ValueKey('add_city_dialog'));
+      expect(dialog, findsOneWidget);
+      expect(
+        find.descendant(of: dialog, matching: find.text('Добавить город')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: dialog, matching: find.byType(TextField)),
+        findsOneWidget,
+      );
     });
   });
 }
