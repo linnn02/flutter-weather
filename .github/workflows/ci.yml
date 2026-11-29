@@ -184,12 +184,4 @@ jobs:
           profile: pixel_2
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
           emulator-boot-timeout: 600
-          script: |
-            set -o pipefail
-            flutter devices
-            adb -s emulator-5554 get-state
-            if ! timeout 20m flutter test integration_test -d emulator-5554 --dart-define=INTEGRATION_TEST=true --reporter expanded; then
-              echo 'Интеграционный тест завершился с ошибкой. Последние логи Android:'
-              adb -s emulator-5554 logcat -d -t 500 || true
-              exit 1
-            fi
+          script: timeout 20m flutter test integration_test -d emulator-5554 --dart-define=INTEGRATION_TEST=true --reporter expanded
