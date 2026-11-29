@@ -68,6 +68,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     ),
                   ),
                   IconButton(
+                    key: const ValueKey('favorites_add_city_button'),
                     icon: Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(

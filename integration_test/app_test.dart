@@ -86,9 +86,9 @@ void main() {
 
       await tester.tap(find.byType(DropdownButton<ThemeMode>));
       await tester.pump();
-      expect(find.text('Светлая'), findsOneWidget);
-      expect(find.text('Темная'), findsOneWidget);
-      expect(find.text('Авто'), findsOneWidget);
+      expect(find.byKey(const ValueKey('theme_light')), findsOneWidget);
+      expect(find.byKey(const ValueKey('theme_dark')), findsOneWidget);
+      expect(find.byKey(const ValueKey('theme_system')), findsOneWidget);
     });
 
     testWidgets('Can toggle dark theme', (tester) async {
@@ -99,12 +99,22 @@ void main() {
 
       await tester.tap(find.byType(DropdownButton<ThemeMode>));
       await tester.pump();
-      await tester.tap(find.text('Темная'));
+      await tester.tap(find.byKey(const ValueKey('theme_dark')));
       await tester.pump(const Duration(seconds: 1));
+      expect(
+        Theme.of(tester.element(find.text('Тема приложения'))).brightness,
+        Brightness.dark,
+      );
 
       // Switch back
-      await tester.tap(find.text('Светлая'));
+      await tester.tap(find.byType(DropdownButton<ThemeMode>));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('theme_light')));
       await tester.pump(const Duration(seconds: 1));
+      expect(
+        Theme.of(tester.element(find.text('Тема приложения'))).brightness,
+        Brightness.light,
+      );
     });
 
     testWidgets('Favorites screen shows add button', (tester) async {
@@ -113,7 +123,10 @@ void main() {
       await tester.tap(find.text('Города'));
       await tester.pump(const Duration(seconds: 1));
 
-      expect(find.byIcon(Icons.add), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('favorites_add_city_button')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('Can open add city dialog in favorites', (tester) async {
@@ -122,7 +135,9 @@ void main() {
       await tester.tap(find.text('Города'));
       await tester.pump(const Duration(seconds: 1));
 
-      await tester.tap(find.byIcon(Icons.add));
+      await tester.tap(
+        find.byKey(const ValueKey('favorites_add_city_button')),
+      );
       await tester.pump(const Duration(seconds: 1));
 
       expect(find.text('Добавить город'), findsOneWidget);
