@@ -22,7 +22,7 @@ class NotificationService {
   String? _fcmToken;
   String? get fcmToken => _fcmToken;
 
-  Future<void> init() async {
+  Future<void> init({bool enableRemoteMessaging = true}) async {
     tz.initializeTimeZones();
 
     // 1. Инициализация локальных уведомлений
@@ -40,6 +40,8 @@ class NotificationService {
     );
 
     await _localPlugin.initialize(initSettings);
+
+    if (!enableRemoteMessaging) return;
 
     // Android 13+ requires a runtime notification permission for local
     // notifications as well as for Firebase Messaging.

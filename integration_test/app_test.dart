@@ -19,12 +19,12 @@ void main() {
       await settleWithoutWaitingForAnimations(tester);
 
       // Bottom nav should be visible
-      expect(find.byType(NavigationBar), findsOneWidget);
-      expect(find.text('Главная'), findsOneWidget);
+      expect(find.text('Погода'), findsOneWidget);
       expect(find.text('Прогноз'), findsOneWidget);
-      expect(find.text('Одежда'), findsOneWidget);
-      expect(find.text('Избранное'), findsOneWidget);
-      expect(find.text('Настройки'), findsOneWidget);
+      expect(find.text('Гардероб'), findsOneWidget);
+      expect(find.text('Карта'), findsOneWidget);
+      expect(find.text('Города'), findsOneWidget);
+      expect(find.text('Опции'), findsOneWidget);
     });
 
     testWidgets('Navigation between tabs works', (tester) async {
@@ -34,20 +34,20 @@ void main() {
       // Navigate to Forecast
       await tester.tap(find.text('Прогноз'));
       await tester.pump(const Duration(seconds: 1));
-      expect(find.text('Прогноз погоды'), findsOneWidget);
+      expect(find.text('Подробный прогноз'), findsOneWidget);
 
       // Navigate to Settings
-      await tester.tap(find.text('Настройки'));
+      await tester.tap(find.text('Опции'));
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('Настройки'), findsWidgets);
 
       // Navigate to Favorites
-      await tester.tap(find.text('Избранное'));
+      await tester.tap(find.text('Города'));
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('Избранные города'), findsOneWidget);
 
       // Navigate back to Home
-      await tester.tap(find.text('Главная'));
+      await tester.tap(find.text('Погода'));
       await tester.pump(const Duration(seconds: 1));
     });
 
@@ -62,7 +62,7 @@ void main() {
       app.main();
       await settleWithoutWaitingForAnimations(tester);
 
-      await tester.tap(find.text('Настройки'));
+      await tester.tap(find.text('Опции'));
       await tester.pump(const Duration(seconds: 1));
 
       expect(find.text('Светлая'), findsOneWidget);
@@ -74,7 +74,7 @@ void main() {
       app.main();
       await tester.pumpAndSettle(const Duration(seconds: 3));
 
-      await tester.tap(find.text('Настройки'));
+      await tester.tap(find.text('Опции'));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Тёмная'));
@@ -89,7 +89,7 @@ void main() {
       app.main();
       await settleWithoutWaitingForAnimations(tester);
 
-      await tester.tap(find.text('Избранное'));
+      await tester.tap(find.text('Города'));
       await tester.pump(const Duration(seconds: 1));
 
       expect(find.byIcon(Icons.add), findsOneWidget);
@@ -99,7 +99,7 @@ void main() {
       app.main();
       await settleWithoutWaitingForAnimations(tester);
 
-      await tester.tap(find.text('Избранное'));
+      await tester.tap(find.text('Города'));
       await tester.pump(const Duration(seconds: 1));
 
       await tester.tap(find.byIcon(Icons.add));

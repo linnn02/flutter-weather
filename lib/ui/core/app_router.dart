@@ -12,11 +12,16 @@ import 'package:weather_outfit_advisor/ui/core/views/main_shell.dart';
 
 /// App routing configuration using go_router with auth state protection and shell navigation
 class AppRouter {
-  static GoRouter createRouter(AuthViewModel authViewModel) {
+  static GoRouter createRouter(
+    AuthViewModel authViewModel, {
+    bool bypassAuth = false,
+  }) {
     return GoRouter(
       initialLocation: '/home',
       refreshListenable: authViewModel,
       redirect: (context, state) {
+        if (bypassAuth) return null;
+
         final loggingIn = state.matchedLocation == '/login' ||
             state.matchedLocation == '/register';
 

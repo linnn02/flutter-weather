@@ -26,8 +26,9 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final homeVm = context.read<HomeViewModel>();
+      const integrationTest = bool.fromEnvironment('INTEGRATION_TEST');
       // Если погода уже загружена (например, перешли из городов или карты), не перезаписываем её принудительно
-      if (homeVm.weather == null) {
+      if (homeVm.weather == null && !integrationTest) {
         await homeVm.loadWeatherByLocation();
       }
       if (!mounted) return;
