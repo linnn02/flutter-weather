@@ -82,7 +82,18 @@ jobs:
             ${{ runner.os }}-gradle-
 
       - name: Install Android NDK
-        run: sdkmanager "ndk;28.2.13676358"
+        shell: bash
+        run: |
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager_path="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager_path" ]; then
+            sdkmanager_path="$(find "$sdk_root/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          fi
+          test -x "$sdkmanager_path" || {
+            echo "Android sdkmanager was not found under $sdk_root" >&2
+            exit 1
+          }
+          "$sdkmanager_path" "ndk;28.2.13676358"
 
       - name: Install dependencies
         run: flutter pub get
@@ -129,7 +140,18 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
       - name: Install Android NDK
-        run: sdkmanager "ndk;28.2.13676358"
+        shell: bash
+        run: |
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager_path="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager_path" ]; then
+            sdkmanager_path="$(find "$sdk_root/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          fi
+          test -x "$sdkmanager_path" || {
+            echo "Android sdkmanager was not found under $sdk_root" >&2
+            exit 1
+          }
+          "$sdkmanager_path" "ndk;28.2.13676358"
       - name: Install dependencies
         run: flutter pub get
       - name: Run integration test on Android Emulator
