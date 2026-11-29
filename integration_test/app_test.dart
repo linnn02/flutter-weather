@@ -84,8 +84,9 @@ void main() {
       await tester.tap(find.text('Опции'));
       await tester.pump(const Duration(seconds: 1));
 
+      await tester.tap(find.byType(DropdownButton<ThemeMode>));
+      await tester.pump();
       expect(find.text('Светлая'), findsOneWidget);
-      expect(find.byType(DropdownButton<ThemeMode>), findsOneWidget);
       expect(find.text('Темная'), findsOneWidget);
       expect(find.text('Авто'), findsOneWidget);
     });
@@ -96,6 +97,8 @@ void main() {
       await tester.tap(find.text('Опции'));
       await pumpWithoutWaitingForAnimations(tester);
 
+      await tester.tap(find.byType(DropdownButton<ThemeMode>));
+      await tester.pump();
       await tester.tap(find.text('Темная'));
       await tester.pump(const Duration(seconds: 1));
 
