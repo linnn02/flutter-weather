@@ -1,5 +1,6 @@
 // integration_test/app_test.dart
 import 'package:flutter/material.dart';
+import 'dart:ui' as ui;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:weather_outfit_advisor/main.dart' as app;
@@ -8,6 +9,16 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   Future<void> launchApp(WidgetTester tester) async {
+    // Keep the test binding's error handlers intact even if application code
+    // changes them in the future. Flutter test uses these handlers to report
+    // real framework errors, so this is restoration rather than suppression.
+    final originalFlutterErrorHandler = FlutterError.onError;
+    final originalPlatformErrorHandler = ui.PlatformDispatcher.instance.onError;
+    addTearDown(() {
+      FlutterError.onError = originalFlutterErrorHandler;
+      ui.PlatformDispatcher.instance.onError = originalPlatformErrorHandler;
+    });
+
     await app.main().timeout(
           const Duration(seconds: 30),
           onTimeout: () => throw TestFailure(
@@ -74,7 +85,8 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
 
       expect(find.text('Светлая'), findsOneWidget);
-      expect(find.text('Тёмная'), findsOneWidget);
+      expect(find.byType(DropdownButton<ThemeMode>), findsOneWidget);
+      expect(find.text('Темная'), findsOneWidget);
       expect(find.text('Авто'), findsOneWidget);
     });
 
@@ -84,7 +96,7 @@ void main() {
       await tester.tap(find.text('Опции'));
       await pumpWithoutWaitingForAnimations(tester);
 
-      await tester.tap(find.text('Тёмная'));
+      await tester.tap(find.text('Темная'));
       await tester.pump(const Duration(seconds: 1));
 
       // Switch back

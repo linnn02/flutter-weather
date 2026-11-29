@@ -39,14 +39,18 @@ Future<void> main() async {
     );
     isFirebaseInitialized = true;
 
-    // Настройка Firebase Crashlytics для перехвата всех ошибок
-    FlutterError.onError = (errorDetails) {
-      FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-    };
-    PlatformDispatcher.instance.onError = (error, stack) {
-      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-      return true;
-    };
+    // The Flutter test binding owns these handlers during integration tests.
+    // Installing Crashlytics handlers there would replace the binding's
+    // handler and leave it with a pending exception between test cases.
+    if (!integrationTest) {
+      FlutterError.onError = (errorDetails) {
+        FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+      };
+      PlatformDispatcher.instance.onError = (error, stack) {
+        FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+        return true;
+      };
+    }
   } catch (e) {
     if (kDebugMode) {
       debugPrint('Firebase initialization notice: $e');
@@ -103,6 +107,7 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
   late final AuthRepository _authRepository;
   late final UserRepository _userRepository;
   late final WeatherRepository _weatherRepository;
+  late final WeatherApiService _weatherApiService;
   late final FavoritesRepository _favoritesRepository;
 
   late final AuthViewModel _authViewModel;
@@ -122,13 +127,13 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
     _authRepository = AuthRepository(authService: _authService);
     _userRepository = UserRepository(firestoreService: _firestoreService);
 
-    final weatherApiService = WeatherApiService(
+    _weatherApiService = WeatherApiService(
       language: widget.localStorageService.getLanguage(),
     );
     final locationService = LocationService();
 
     _weatherRepository = WeatherRepository(
-      apiService: weatherApiService,
+      apiService: _weatherApiService,
       localStorageService: widget.localStorageService,
     );
 
@@ -192,6 +197,7 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
 
   @override
   void dispose() {
+    _router.dispose();
     _authViewModel.removeListener(_handleAuthChange);
     _settingsViewModel.removeListener(_handleSettingsChange);
     _authViewModel.dispose();
@@ -199,6 +205,7 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
     _homeViewModel.dispose();
     _forecastViewModel.dispose();
     _favoritesViewModel.dispose();
+    _weatherApiService.dispose();
     super.dispose();
   }
 
