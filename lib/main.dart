@@ -55,7 +55,15 @@ void main() async {
   await localStorageService.init();
 
   final notificationService = NotificationService();
-  await notificationService.init();
+  // FCM/notification services can wait for permissions or network on a fresh
+  // emulator. The app must still open while that optional service starts.
+  try {
+    await notificationService.init().timeout(const Duration(seconds: 15));
+  } catch (e) {
+    if (kDebugMode) {
+      debugPrint('Notification initialization notice: $e');
+    }
+  }
 
   runApp(
     WeatherOutfitApp(
