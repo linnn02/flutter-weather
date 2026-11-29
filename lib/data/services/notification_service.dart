@@ -41,6 +41,13 @@ class NotificationService {
 
     await _localPlugin.initialize(initSettings);
 
+    // Android 13+ requires a runtime notification permission for local
+    // notifications as well as for Firebase Messaging.
+    await _localPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.requestNotificationsPermission();
+
     // 2. Инициализация Firebase Cloud Messaging (FCM)
     try {
       await _initFirebaseMessaging();
@@ -110,27 +117,44 @@ class NotificationService {
       scheduledDate = scheduledDate.add(const Duration(days: 1));
     }
 
-    await _localPlugin.zonedSchedule(
-      _dailyWeatherId,
-      title,
-      body,
-      scheduledDate,
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'daily_weather',
-          'Ежедневная погода',
-          channelDescription: 'Ежедневное уведомление о погоде и одежде',
-          importance: Importance.high,
-          priority: Priority.high,
-          icon: '@mipmap/ic_launcher',
-        ),
-        iOS: DarwinNotificationDetails(),
+    const details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'daily_weather',
+        'Ежедневная погода',
+        channelDescription: 'Ежедневное уведомление о погоде и одежде',
+        importance: Importance.high,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
       ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
-      matchDateTimeComponents: DateTimeComponents.time,
+      iOS: DarwinNotificationDetails(),
     );
+
+    try {
+      await _localPlugin.zonedSchedule(
+        _dailyWeatherId,
+        title,
+        body,
+        scheduledDate,
+        details,
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    } catch (_) {
+      // If exact-alarm access is disabled, still schedule an inexact reminder.
+      await _localPlugin.zonedSchedule(
+        _dailyWeatherId,
+        title,
+        body,
+        scheduledDate,
+        details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    }
   }
 
   Future<void> showImmediateNotification({
