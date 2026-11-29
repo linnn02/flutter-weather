@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/ui/features/home/view_models/home_view_model.dart';
 import 'package:weather_outfit_advisor/domain/use_cases/outfit_advisor_use_case.dart';
 import 'package:weather_outfit_advisor/ui/features/settings/view_models/settings_view_model.dart';
@@ -17,6 +18,7 @@ class OutfitScreen extends StatelessWidget {
     final weather = vm.weather;
 
     final settings = context.watch<SettingsViewModel>();
+    final l10n = AppLocalizations.of(context);
     final isForceDark = settings.themeMode == ThemeMode.dark;
     final isForceLight = settings.themeMode == ThemeMode.light;
 
@@ -32,7 +34,9 @@ class OutfitScreen extends StatelessWidget {
     if (outfit == null) {
       return Scaffold(
         backgroundColor: const Color(0xFF0F1A2C),
-        appBar: AppBar(title: const Text('Рекомендации по одежде')),
+        appBar: AppBar(
+          title: Text(l10n?.outfitRecommendations ?? 'Рекомендации по одежде'),
+        ),
         body: const Center(
           child: Text(
             'Загрузите погоду на главном экране',

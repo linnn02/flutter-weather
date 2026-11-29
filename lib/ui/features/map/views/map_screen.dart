@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -27,6 +28,7 @@ class _MapScreenState extends State<MapScreen> {
     final homeVm = context.watch<HomeViewModel>();
     final favVm = context.watch<FavoritesViewModel>();
     final settings = context.watch<SettingsViewModel>();
+    final l10n = AppLocalizations.of(context);
 
     final isDark = settings.themeMode == ThemeMode.dark ||
         (settings.themeMode == ThemeMode.system &&
@@ -42,7 +44,7 @@ class _MapScreenState extends State<MapScreen> {
           isDark ? const Color(0xFF000000) : const Color(0xFFF2F2F7),
       appBar: AppBar(
         title: Text(
-          'Карта погоды',
+          l10n?.tabMap ?? 'Карта',
           style: TextStyle(
             color: isDark ? Colors.white : Colors.black,
             fontWeight: FontWeight.bold,
@@ -179,11 +181,15 @@ class _MapScreenState extends State<MapScreen> {
     setState(() => _isLoadingWeather = true);
     try {
       final homeVm = context.read<HomeViewModel>();
+      final forecastVm = context.read<ForecastViewModel>();
       await homeVm.loadWeatherByCoords(point.latitude, point.longitude);
-      if (homeVm.weather != null && context.mounted) {
-        context
-            .read<ForecastViewModel>()
-            .loadForecast(homeVm.weather!.cityName);
+      if (!context.mounted) return;
+      if (homeVm.weather != null) {
+        await forecastVm.loadForecastByCoords(
+          point.latitude,
+          point.longitude,
+        );
+        if (!context.mounted) return;
         setState(() {
           _selectedPoint = null;
           _isLoadingWeather = false;
@@ -193,7 +199,9 @@ class _MapScreenState extends State<MapScreen> {
         setState(() => _isLoadingWeather = false);
       }
     } catch (_) {
-      setState(() => _isLoadingWeather = false);
+      if (mounted) {
+        setState(() => _isLoadingWeather = false);
+      }
     }
   }
 
@@ -203,6 +211,7 @@ class _MapScreenState extends State<MapScreen> {
     SettingsViewModel settings,
     bool isDark,
   ) {
+    final l10n = AppLocalizations.of(context);
     showModalBottomSheet(
       context: context,
       backgroundColor: isDark ? const Color(0xFF1C1C1E) : Colors.white,
@@ -234,7 +243,7 @@ class _MapScreenState extends State<MapScreen> {
                       color: Color(0xFFFF3B30), size: 22),
                   const SizedBox(width: 8),
                   Text(
-                    'Выбранная точка',
+                    l10n?.selectedPoint ?? 'Выбранная точка',
                     style: TextStyle(
                       color: isDark ? Colors.white : Colors.black,
                       fontSize: 18,
@@ -272,7 +281,7 @@ class _MapScreenState extends State<MapScreen> {
                         ),
                         minimumSize: const Size.fromHeight(50),
                       ),
-                      child: const Text('Отмена'),
+                      child: Text(l10n?.cancel ?? 'Отмена'),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -281,8 +290,8 @@ class _MapScreenState extends State<MapScreen> {
                     child: ElevatedButton.icon(
                       icon:
                           const Icon(Icons.cloud_download, color: Colors.white),
-                      label: const Text(
-                        'Загрузить погоду',
+                      label: Text(
+                        l10n?.loadWeather ?? 'Загрузить погоду',
                         style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,

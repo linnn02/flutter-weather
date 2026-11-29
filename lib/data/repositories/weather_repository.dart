@@ -14,6 +14,8 @@ class WeatherRepository {
   })  : _apiService = apiService,
         _localStorageService = localStorageService;
 
+  void setLanguage(String language) => _apiService.setLanguage(language);
+
   /// Get current weather, using cache when offline or cache is fresh
   Future<WeatherModel> getCurrentWeather(String cityName) async {
     // Return fresh cache if available
@@ -83,11 +85,30 @@ class WeatherRepository {
     }
   }
 
+  /// Get forecast by exact coordinates. This avoids a second geocoding step
+  /// after the user selects an arbitrary point on the map.
+  Future<List<HourlyForecastModel>> getHourlyForecastByCoords(
+    double lat,
+    double lon,
+  ) async {
+    final apiModel = await _apiService.fetchForecastByCoords(lat, lon);
+    final hourly = apiModel.list.map(HourlyForecastModel.fromJson).toList();
+    return hourly;
+  }
+
   /// Get daily forecast aggregated from hourly data
   Future<List<DailyForecastModel>> getDailyForecast(
     String cityName,
   ) async {
     final hourly = await getHourlyForecast(cityName);
+    return DailyForecastModel.fromHourlyList(hourly);
+  }
+
+  Future<List<DailyForecastModel>> getDailyForecastByCoords(
+    double lat,
+    double lon,
+  ) async {
+    final hourly = await getHourlyForecastByCoords(lat, lon);
     return DailyForecastModel.fromHourlyList(hourly);
   }
 

@@ -38,4 +38,8 @@
   "add": "Add",
   "loadWeather": "Load weather",
   "selectedPoint": "Selected location"
+  ,"detailedForecast": "Detailed forecast"
+  ,"chooseCity": "Choose a city on the home screen"
+  ,"outfitRecommendations": "Outfit recommendations"
+  ,"citiesTitle": "Favorite cities"
 }

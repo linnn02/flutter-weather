@@ -9,11 +9,19 @@ class WeatherApiService {
   static const String _baseUrl = 'https://api.openweathermap.org/data/2.5';
   static const String _apiKey = 'bcdb3f951557d812b028e7341103b745';
   static const String _units = 'metric';
-  static const String _lang = 'ru';
+  String _language;
 
   final http.Client _client;
 
-  WeatherApiService({http.Client? client}) : _client = client ?? http.Client();
+  WeatherApiService({http.Client? client, String language = 'ru'})
+      : _client = client ?? http.Client(),
+        _language = language;
+
+  void setLanguage(String language) {
+    if (language == 'ru' || language == 'kk' || language == 'en') {
+      _language = language;
+    }
+  }
 
   /// Fetch current weather by city name
   Future<WeatherApiModel> fetchWeatherByCity(String cityName) async {
@@ -22,7 +30,7 @@ class WeatherApiService {
         'q': cityName,
         'appid': _apiKey,
         'units': _units,
-        'lang': _lang,
+        'lang': _language,
       },
     );
     return _fetchWeather(uri);
@@ -39,7 +47,7 @@ class WeatherApiService {
         'lon': lon.toString(),
         'appid': _apiKey,
         'units': _units,
-        'lang': _lang,
+        'lang': _language,
       },
     );
     return _fetchWeather(uri);
@@ -79,7 +87,7 @@ class WeatherApiService {
         'q': cityName,
         'appid': _apiKey,
         'units': _units,
-        'lang': _lang,
+        'lang': _language,
         'cnt': '40',
       },
     );
@@ -97,7 +105,7 @@ class WeatherApiService {
         'lon': lon.toString(),
         'appid': _apiKey,
         'units': _units,
-        'lang': _lang,
+        'lang': _language,
         'cnt': '40',
       },
     );

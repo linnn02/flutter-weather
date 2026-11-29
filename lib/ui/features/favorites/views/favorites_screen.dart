@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:weather_outfit_advisor/l10n/app_localizations.dart';
 import 'package:weather_outfit_advisor/ui/features/favorites/view_models/favorites_view_model.dart';
 import 'package:weather_outfit_advisor/ui/features/forecast/view_models/forecast_view_model.dart';
 import 'package:weather_outfit_advisor/ui/features/home/view_models/home_view_model.dart';
@@ -28,6 +29,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Widget build(BuildContext context) {
     final vm = context.watch<FavoritesViewModel>();
     final settings = context.watch<SettingsViewModel>();
+    final l10n = AppLocalizations.of(context);
 
     final isDark = settings.themeMode == ThemeMode.dark ||
         (settings.themeMode == ThemeMode.system &&
@@ -57,7 +59,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Погода',
+                    l10n?.citiesTitle ?? 'Избранные города',
                     style: TextStyle(
                       color: titleColor,
                       fontSize: 34,
@@ -304,7 +306,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         backgroundColor: isDark ? const Color(0xFF1E1E24) : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
-          'Добавить город',
+          AppLocalizations.of(ctx)?.addCity ?? 'Добавить город',
           style: TextStyle(color: isDark ? Colors.white : Colors.black),
         ),
         content: TextField(
@@ -361,7 +363,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               _addCity(context, controller.text);
               Navigator.pop(ctx);
             },
-            child: const Text('Добавить'),
+            child: Text(AppLocalizations.of(ctx)?.add ?? 'Добавить'),
           ),
         ],
       ),

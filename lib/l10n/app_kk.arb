@@ -38,4 +38,8 @@
   "add": "Қосу",
   "loadWeather": "Ауа райын жүктеу",
   "selectedPoint": "Таңдалған нүкте"
+  ,"detailedForecast": "Толық болжам"
+  ,"chooseCity": "Басты экраннан қаланы таңдаңыз"
+  ,"outfitRecommendations": "Киім бойынша ұсыныстар"
+  ,"citiesTitle": "Таңдаулы қалалар"
 }

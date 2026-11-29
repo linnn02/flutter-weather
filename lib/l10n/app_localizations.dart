@@ -327,6 +327,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Выбранная точка'**
   String get selectedPoint;
+
+  /// No description provided for @detailedForecast.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подробный прогноз'**
+  String get detailedForecast;
+
+  /// No description provided for @chooseCity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите город на главном экране'**
+  String get chooseCity;
+
+  /// No description provided for @outfitRecommendations.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рекомендации по одежде'**
+  String get outfitRecommendations;
+
+  /// No description provided for @citiesTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Избранные города'**
+  String get citiesTitle;
 }
 
 class _AppLocalizationsDelegate

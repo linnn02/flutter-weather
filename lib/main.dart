@@ -115,7 +115,9 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
     _authRepository = AuthRepository(authService: _authService);
     _userRepository = UserRepository(firestoreService: _firestoreService);
 
-    final weatherApiService = WeatherApiService();
+    final weatherApiService = WeatherApiService(
+      language: widget.localStorageService.getLanguage(),
+    );
     final locationService = LocationService();
 
     _weatherRepository = WeatherRepository(
@@ -157,6 +159,7 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
 
     // Слушаем изменение авторизации для актуализации FavoritesRepository и SettingsViewModel
     _authViewModel.addListener(_handleAuthChange);
+    _settingsViewModel.addListener(_handleSettingsChange);
 
     // Создаем защищенный роутер с AuthState
     _router = AppRouter.createRouter(_authViewModel);
@@ -170,9 +173,14 @@ class _WeatherOutfitAppState extends State<WeatherOutfitApp> {
     _favoritesViewModel.loadFavorites();
   }
 
+  void _handleSettingsChange() {
+    _weatherRepository.setLanguage(_settingsViewModel.language);
+  }
+
   @override
   void dispose() {
     _authViewModel.removeListener(_handleAuthChange);
+    _settingsViewModel.removeListener(_handleSettingsChange);
     _authViewModel.dispose();
     _settingsViewModel.dispose();
     _homeViewModel.dispose();

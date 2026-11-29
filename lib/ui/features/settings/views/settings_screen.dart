@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
@@ -45,6 +46,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final vm = context.watch<SettingsViewModel>();
     final authVm = context.watch<AuthViewModel>();
     final l10n = AppLocalizations.of(context);
+    final platformName = kIsWeb
+        ? 'Web'
+        : switch (defaultTargetPlatform) {
+            TargetPlatform.android => 'Android',
+            TargetPlatform.iOS => 'iOS',
+            TargetPlatform.macOS => 'macOS',
+            TargetPlatform.windows => 'Windows',
+            TargetPlatform.linux => 'Linux',
+            TargetPlatform.fuchsia => 'Fuchsia',
+          };
 
     final isDark = vm.themeMode == ThemeMode.dark ||
         (vm.themeMode == ThemeMode.system &&
@@ -72,7 +83,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                 child: Text(
-                  'Настройки',
+                  l10n?.settingsTitle ?? 'Настройки',
                   style: TextStyle(
                     color: titleColor,
                     fontSize: 34,
@@ -215,7 +226,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _IosSectionHeader('ОФОРМЛЕНИЕ И ТЕМА',
+                    _IosSectionHeader(l10n?.themeTitle ?? 'ОФОРМЛЕНИЕ И ТЕМА',
                         color: sectionTitleColor),
                     IosGlassCard(
                       padding: const EdgeInsets.all(12),
@@ -332,7 +343,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 18),
 
                     // Section 2: Units
-                    _IosSectionHeader('ЕДИНИЦЫ ИЗМЕРЕНИЯ',
+                    _IosSectionHeader(l10n?.unitsTitle ?? 'ЕДИНИЦЫ ИЗМЕРЕНИЯ',
                         color: sectionTitleColor),
                     IosGlassCard(
                       padding: const EdgeInsets.symmetric(
@@ -346,7 +357,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   color: Color(0xFFFF9500), size: 22),
                               const SizedBox(width: 12),
                               Text(
-                                'Шкала температуры',
+                                l10n?.temperatureUnit ?? 'Температура',
                                 style: TextStyle(
                                   color: rowTextColor,
                                   fontSize: 16,
@@ -422,7 +433,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 18),
 
                     // Section 3: Notifications
-                    _IosSectionHeader('УВЕДОМЛЕНИЯ', color: sectionTitleColor),
+                    _IosSectionHeader(l10n?.notificationsTitle ?? 'УВЕДОМЛЕНИЯ',
+                        color: sectionTitleColor),
                     IosGlassCard(
                       padding: const EdgeInsets.all(12),
                       child: Column(
@@ -438,7 +450,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       size: 22),
                                   const SizedBox(width: 12),
                                   Text(
-                                    'Ежедневный совет',
+                                    l10n?.dailyAdvice ?? 'Ежедневный совет',
                                     style: TextStyle(
                                       color: rowTextColor,
                                       fontSize: 16,
@@ -461,7 +473,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               leading: Icon(Icons.schedule,
                                   color: rowSubtextColor, size: 20),
                               title: Text(
-                                'Время отправки',
+                                l10n?.notificationTime ?? 'Время отправки',
                                 style: TextStyle(
                                     color: rowTextColor, fontSize: 15),
                               ),
@@ -503,18 +515,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 18),
 
                     // Section 4: About
-                    _IosSectionHeader('О ПРИЛОЖЕНИИ', color: sectionTitleColor),
+                    _IosSectionHeader(l10n?.aboutTitle ?? 'О ПРИЛОЖЕНИИ',
+                        color: sectionTitleColor),
                     IosGlassCard(
                       padding: const EdgeInsets.all(16),
                       child: Column(
                         children: [
                           _buildIosInfoRow(
                               'Приложение',
-                              'Weather & Outfit Advisor (iOS)',
+                              'Weather & Outfit Advisor ($platformName)',
                               rowTextColor,
                               rowSubtextColor),
                           Divider(color: dividerColor, height: 16),
-                          _buildIosInfoRow('Версия', '1.0.0 (Build 2026.10)',
+                          _buildIosInfoRow('Версия', '1.0.0 (Build 1)',
                               rowTextColor, rowSubtextColor),
                           Divider(color: dividerColor, height: 16),
                           _buildIosInfoRow(
@@ -534,7 +547,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 18),
 
                     // Section 5: Геолокационные сервисы (Platform Channel — Неделя 11)
-                    _IosSectionHeader('СИСТЕМНЫЕ СЕРВИСЫ',
+                    _IosSectionHeader(
+                        l10n?.systemServices ?? 'СИСТЕМНЫЕ СЕРВИСЫ',
                         color: sectionTitleColor),
                     IosGlassCard(
                       padding: const EdgeInsets.all(16),
@@ -548,15 +562,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           : Column(
                               children: [
                                 _buildIosInfoRow(
-                                  '🛰 Статус GPS модуля',
-                                  _isGpsActive ? 'Активен' : 'Отключен',
+                                  '🛰 ${l10n?.gpsStatus ?? 'Статус GPS модуля'}',
+                                  _isGpsActive
+                                      ? (l10n?.gpsActive ?? 'Активен')
+                                      : (l10n?.gpsDisabled ?? 'Отключен'),
                                   rowTextColor,
                                   _isGpsActive ? Colors.green : Colors.orange,
                                 ),
                                 if (_deviceModel != null) ...[
                                   Divider(color: dividerColor, height: 16),
                                   _buildIosInfoRow(
-                                      '📱 Устройство',
+                                      '📱 ${l10n?.deviceModel ?? 'Устройство'}',
                                       _deviceModel!,
                                       rowTextColor,
                                       rowSubtextColor),
@@ -569,7 +585,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                     TextButton.icon(
                                       icon:
                                           const Icon(Icons.vibration, size: 16),
-                                      label: const Text('Тест виброотклика'),
+                                      label: Text(l10n?.vibrationTest ??
+                                          'Тест виброотклика'),
                                       style: TextButton.styleFrom(
                                         foregroundColor:
                                             const Color(0xFF007AFF),
@@ -582,7 +599,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                     ),
                                     TextButton.icon(
                                       icon: const Icon(Icons.refresh, size: 16),
-                                      label: const Text('Проверить'),
+                                      label: Text(
+                                          l10n?.checkButton ?? 'Проверить'),
                                       style: TextButton.styleFrom(
                                         foregroundColor:
                                             const Color(0xFF007AFF),

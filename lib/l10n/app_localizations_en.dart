@@ -121,4 +121,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectedPoint => 'Selected location';
+
+  @override
+  String get detailedForecast => 'Detailed forecast';
+
+  @override
+  String get chooseCity => 'Choose a city on the home screen';
+
+  @override
+  String get outfitRecommendations => 'Outfit recommendations';
+
+  @override
+  String get citiesTitle => 'Favorite cities';
 }
